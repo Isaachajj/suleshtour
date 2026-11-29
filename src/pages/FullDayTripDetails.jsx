@@ -38,7 +38,7 @@ export default function FullDayTripDetails() {
           <ul className="mb-8 grid gap-3 sm:grid-cols-2">
             {trip.features.map((feature) => <li key={feature.label} className="flex items-center gap-2 text-sm text-gray-700"><CheckCircle2 size={18} className="shrink-0 text-[#087443]" />{feature.label}</li>)}
           </ul>
-          <a href={`https://wa.me/255789922539?text=${encodeURIComponent(`Hello, I would like to book ${trip.title}.`)}`} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#087443] px-6 py-4 font-bold text-white transition hover:bg-emerald-900 sm:w-auto">Ask about this trip <ArrowRight size={18} /></a>
+          <a href={`https://wa.me/255655125014?text=${encodeURIComponent(`Hello, I would like to book ${trip.title}.`)}`} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#087443] px-6 py-4 font-bold text-white transition hover:bg-emerald-900 sm:w-auto">Ask about this trip <ArrowRight size={18} /></a>
         </div>
       </div>
     </article>

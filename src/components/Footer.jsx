@@ -18,6 +18,7 @@ const quickLinks = [
   { label: 'Zanzibar Tours', to: '/zanzibar-tours' },
   { label: 'Tanzania Safaris', to: '/safaris' },
   { label: 'Destinations', to: '/destinations' },
+  { label: 'Request a Quote', to: '/request-quote' },
   { label: 'Contact', to: '/contact' }
 ];
 
@@ -76,8 +77,15 @@ const Footer = () => {
               Tanzania Safaris <ArrowRight size={18} />
             </Link>
 
+            <Link
+              to="/request-quote"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/60 bg-white/10 px-8 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#1B4D3E] sm:w-auto"
+            >
+              Request a Quote <ArrowRight size={18} />
+            </Link>
+
             <a
-              href="https://wa.me/255789922539"
+              href="https://wa.me/255655125014"
               target="_blank"
               rel="noreferrer"
               className="flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-full hover:bg-green-600 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto shadow-lg"
@@ -141,7 +149,7 @@ const Footer = () => {
               </div>
 
               <p className="text-white/95 text-sm leading-relaxed mb-6">
-                Premium Zanzibar Tours & Tanzania Safari Adventures. Custom Safaris, Kilimanjaro Treks & Zanzibar Holidays designed by local experts based in Nungwi.
+                Premium Zanzibar Tours & Tanzania Safari Adventures. Custom Safaris, Kilimanjaro Treks & Zanzibar Holidays designed by our local team in Amani, Zanzibar.
               </p>
 
               <div className="flex items-center gap-3 mb-6">
@@ -256,41 +264,41 @@ const Footer = () => {
                 <li className="flex items-start gap-3">
                   <MapPin size={16} className="text-[#A7E9C1] shrink-0 mt-1" />
                   <a
-                    href="https://maps.google.com/?q=Nungwi,Zanzibar,Tanzania"
+                    href="https://maps.google.com/?q=Amani,Zanzibar,Tanzania"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-[#F59E0B] transition-colors"
                   >
-                    Nungwi, Zanzibar, Tanzania
+                    Amani, Zanzibar, Tanzania
                   </a>
                 </li>
 
                 <li className="flex items-center gap-3">
                   <Phone size={16} className="text-[#A7E9C1] shrink-0" />
-                  <a href="tel:+255789922539" className="hover:text-[#F59E0B] transition-colors">
-                    +255 789 922 539
+                  <a href="tel:+255655125014" className="hover:text-[#F59E0B] transition-colors">
+                    0655125014
                   </a>
                 </li>
 
                 <li className="flex items-center gap-3">
                   <Mail size={16} className="text-[#A7E9C1] shrink-0" />
                   <a
-                    href="mailto:info@suleshtours.co.tz"
+                    href="mailto:info@suleshtours.com"
                     className="hover:text-[#F59E0B] transition-colors break-all"
                   >
-                    info@suleshtours.co.tz
+                    info@suleshtours.com
                   </a>
                 </li>
 
                 <li className="flex items-center gap-3">
                   <MessageCircle size={16} className="text-[#25D366] shrink-0" />
                   <a
-                    href="https://wa.me/255789922539"
+                    href="https://wa.me/255655125014"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-[#F59E0B] transition-colors"
                   >
-                    +255 789 922 539
+                    0655125014
                   </a>
                 </li>
 
@@ -389,21 +397,21 @@ const Footer = () => {
           <div className="flex flex-wrap justify-center gap-3 md:gap-5">
 
             <a
-              href="mailto:info@suleshtours.co.tz?subject=Privacy%20Policy%20Request"
+              href="mailto:info@suleshtours.com?subject=Privacy%20Policy%20Request"
               className="hover:text-[#F59E0B] transition-colors"
             >
               Privacy Policy
             </a>
 
             <a
-              href="mailto:info@suleshtours.co.tz?subject=Terms%20of%20Service%20Request"
+              href="mailto:info@suleshtours.com?subject=Terms%20of%20Service%20Request"
               className="hover:text-[#F59E0B] transition-colors"
             >
               Terms of Service
             </a>
 
             <a
-              href="mailto:info@suleshtours.co.tz?subject=Booking%20Terms%20Request"
+              href="mailto:info@suleshtours.com?subject=Booking%20Terms%20Request"
               className="hover:text-[#F59E0B] transition-colors"
             >
               Booking Terms
@@ -412,7 +420,7 @@ const Footer = () => {
           </div>
 
           <p className="text-center md:text-right flex items-center gap-1">
-            Proudly based in Nungwi, Zanzibar — The Spice Island of Tanzania 🌴
+            Proudly based in Amani, Zanzibar, Tanzania — The Spice Island 🌴
           </p>
 
         </div>

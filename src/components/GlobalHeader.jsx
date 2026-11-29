@@ -8,7 +8,7 @@ import {
 
 const logoT = '/logo.jpeg';
 
-const WHATSAPP_URL = 'https://wa.me/255789922539';
+const WHATSAPP_URL = 'https://wa.me/255655125014';
 
 const GlobalHeader = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,6 +21,7 @@ const GlobalHeader = () => {
     if (path === '/destinations') return pathname === path || pathname === '/destination';
     if (path === '/zanzibar-tours') return pathname === path || pathname === '/zanzibar-tours' || pathname.startsWith('/tour/') || pathname.startsWith('/full-day-trip/');
     if (path === '/safaris') return pathname === path || pathname === '/packages' || pathname.startsWith('/safari/') || pathname.startsWith('/full-package');
+    if (path === '/request-quote') return pathname === path || pathname === '/quote';
     return pathname === path;
   };
   const navClass = (path) => `group relative rounded-md px-3 py-1.5 transition-colors duration-200 after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[#F59E0B] after:transition-transform after:duration-300 hover:after:scale-x-100 ${isActive(path) ? 'bg-[#1B4D3E] text-white' : 'text-[#333] hover:text-[#1B4D3E]'}`;
@@ -51,23 +52,23 @@ const GlobalHeader = () => {
           
           {/* Kushoto: Mawasiliano */}
           <div className="flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 md:w-auto md:flex-nowrap md:gap-x-3 lg:flex-none lg:justify-center lg:gap-x-2 xl:gap-x-4">
-            <a href="tel:+255789922539" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-[#F59E0B]">
+            <a href="tel:+255655125014" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-[#F59E0B]">
               <Phone size={14} />
-              <span>+255 789 922 539</span>
+              <span>0655125014</span>
             </a>
 
             <span className="hidden h-4 w-px shrink-0 bg-white/30 md:block" />
 
-            <a href="mailto:info@suleshtours.co.tz" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-[#F59E0B]">
+            <a href="mailto:info@suleshtours.com" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap hover:text-[#F59E0B]">
               <Mail size={14} />
-              <span>info@suleshtours.co.tz</span>
+              <span>info@suleshtours.com</span>
             </a>
 
             <span className="hidden h-4 w-px shrink-0 bg-white/30 lg:block" />
 
-            <a href="https://maps.google.com/?q=Nungwi,Zanzibar,Tanzania" target="_blank" rel="noreferrer" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#F59E0B]">
+            <a href="https://maps.google.com/?q=Amani,Zanzibar,Tanzania" target="_blank" rel="noreferrer" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#F59E0B]">
               <MapPin size={14} />
-              <span>Nungwi, Zanzibar, Tanzania</span>
+              <span>Amani, Zanzibar, Tanzania</span>
             </a>
           </div>
 
@@ -203,13 +204,14 @@ const GlobalHeader = () => {
               <span>WhatsApp</span>
             </a>
 
-            <a
-              href="mailto:info@suleshtours.co.tz?subject=Tour%20or%20Safari%20Quote%20Request"
+            <Link
+              to="/request-quote"
+              aria-current={isActive('/request-quote') ? 'page' : undefined}
               className="flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#F59E0B] px-3 py-1.5 text-[12px] font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#D97706] hover:shadow-md xl:px-3.5 xl:text-[12.5px]"
             >
               <Mail size={14} />
               <span>Request Quote</span>
-            </a>
+            </Link>
           </div>
 
           {/* ================= MOBILE ACTIONS ================= */}
@@ -253,15 +255,16 @@ const GlobalHeader = () => {
               <Link to="/safaris" onClick={closeMobileMenu} className={isActive('/safaris') ? 'rounded-md bg-[#1B4D3E] px-3 py-2 text-white' : ''}>Safaris</Link>
               <Link to="/destinations" onClick={closeMobileMenu} className={isActive('/destinations') ? 'rounded-md bg-[#1B4D3E] px-3 py-2 text-white' : ''}>Destinations</Link>
               <Link to="/contact" onClick={closeMobileMenu} className={isActive('/contact') ? 'rounded-md bg-[#1B4D3E] px-3 py-2 text-white' : ''}>Contact</Link>
+              <Link to="/request-quote" onClick={closeMobileMenu} className={isActive('/request-quote') ? 'rounded-md bg-[#1B4D3E] px-3 py-2 text-white' : ''}>Request a Quote</Link>
 
-              <a
-                href="mailto:info@suleshtours.co.tz?subject=Tour%20or%20Safari%20Quote%20Request"
+              <Link
+                to="/request-quote"
                 onClick={closeMobileMenu}
                 className="flex items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-4 py-3 text-white transition-colors hover:bg-[#D97706]"
               >
                 <Mail size={17} />
                 Request Quote
-              </a>
+              </Link>
             </div>
           </div>
         )}

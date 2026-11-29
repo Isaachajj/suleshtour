@@ -22,25 +22,25 @@ import {
 const toursData = {
   '1': {
     id: '1',
-    title: 'Mnemba Island Dolphin & Snorkeling',
+    title: 'Mnemba Atoll Snorkeling Tour',
     location: 'Mnemba Atoll, Zanzibar', rating: 5.0, reviews: 684,
-    price: 45, duration: '5 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Swim with wild dolphins and explore vibrant coral reefs in the crystal-clear waters around Mnemba Atoll.',
-    features: ['Dolphin encounter', 'Snorkeling equipment', 'Fresh fruits & drinks', 'Boat transfers included'],
+    price: 55, duration: '3–4 Hours', group: 'Private & Group', age: 'All Ages',
+    description: 'Discover the marine environment around Mnemba Atoll on a boat and guided snorkeling trip. Observe tropical fish, coral formations and other marine life.',
+    features: ['Guided snorkeling', 'Tropical fish and coral', 'Boat excursion', 'Marine life interpretation'],
     included: ['Boat excursion, if confirmed', 'Local tour guide', 'Snorkeling equipment, if confirmed', 'Safety briefing', 'Marine life interpretation'],
     excluded: ['Hotel transfers', 'Meals and drinks', 'Personal expenses', 'Tips', 'Additional activities not specified in the package'],
-    images: ['https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/mnemba1.jpeg', '/images/mnnemba2.jpg', '/images/mnemba3.jpg']
   },
   '2': {
     id: '2',
-    title: 'Stone Town Historical Tour',
+    title: 'Stone Town City & Culture Tour',
     location: 'Stone Town, Zanzibar', rating: 4.9, reviews: 512,
-    price: 65, duration: '4 Hours', group: 'Private & Group', age: 'All Ages',
+    price: 30, duration: '2–3 Hours', group: 'Private & Group', age: 'All Ages',
     description: 'UNESCO World Heritage walking tour through historic Stone Town alleys, markets and landmarks.',
     features: ['UNESCO World Heritage site', 'House of Wonders', 'Freddie Mercury birthplace', 'Darajani Market'],
     included: ['Professional local guide', 'Guided walking tour', 'Historical and cultural explanations', 'Exploration of local streets and markets'],
     excluded: ['Entrance tickets to museums and historical attractions', 'Food and drinks', 'Transportation', 'Shopping expenses', 'Personal expenses', 'Tips'],
-    images: ['https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/town1.jpeg', '/images/town2.jpg', '/images/town3.jpeg']
   },
   '3': {
     id: '3',
@@ -53,14 +53,14 @@ const toursData = {
   },
   '4': {
     id: '4',
-    title: 'Jozani Forest & Red Colobus',
+    title: 'Jozani Wildlife Forest Tour',
     location: 'Jozani Forest, Zanzibar', rating: 4.7, reviews: 345,
-    price: 65, duration: '4 Hours', group: 'Private & Group', age: 'All Ages',
+    price: 30, duration: '2–3 Hours', group: 'Private & Group', age: 'All Ages',
     description: 'Encounter rare Red Colobus monkeys and explore mystical mangrove boardwalks in Zanzibar’s only national park.',
     features: ['Red Colobus monkeys', 'Mangrove boardwalk', 'Tropical forest walk', 'Bird watching'],
     included: ['Professional local tour guide', 'Guided forest experience', 'Wildlife and nature interpretation', 'Mangrove forest exploration'],
     excluded: ['National park entrance fees, unless agreed otherwise', 'Transportation', 'Meals and drinks', 'Personal expenses', 'Tips'],
-    images: ['https://images.unsplash.com/photo-1448375240586-882707db888b?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/jozani1.jpeg', '/images/jozani2.jpeg', '/images/jozani3.jpeg']
   },
   '5': {
     id: '5',
@@ -82,21 +82,21 @@ const toursData = {
   },
   '7': {
     id: '7', title: 'Prison Island Tour', location: 'Prison Island, Zanzibar', rating: 4.7, reviews: 286,
-    price: 50, duration: '4 Hours', group: 'Private & Group', age: 'All Ages',
+    price: 45, duration: '3–4 Hours', group: 'Private & Group', age: 'All Ages',
     description: 'Visit historic Prison Island, meet giant 100-year-old tortoises, and snorkel in crystal-clear waters.',
     features: ['Giant Aldabra tortoises', 'Historic prison ruins', 'Snorkeling', 'Boat ride'],
     included: ['Boat transfer, if confirmed', 'Local tour guide', 'Guided island exploration', 'Historical and wildlife interpretation'],
     excluded: ['Island entrance fees, unless agreed otherwise', 'Meals and drinks', 'Hotel transfers', 'Personal expenses', 'Tips'],
-    images: ['https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/prison1.jpeg', '/images/prison2.jpeg', '/images/prison3.jpeg']
   },
   '8': {
-    id: '8', title: 'Spice Farm Tour & Swahili Cooking Class', location: 'Zanzibar Spice Farms', rating: 4.9, reviews: 241,
-    price: 55, duration: '6 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Discover aromatic spice farms and learn to cook authentic Swahili dishes in a hands-on class.',
-    features: ['Spice farm walk', 'Taste fresh spices', 'Hands-on cooking class', 'Traditional Swahili lunch'],
+    id: '8', title: 'Zanzibar Spice Farm Tour', location: 'Zanzibar Spice Farms', rating: 4.9, reviews: 241,
+    price: 30, duration: '2–3 Hours', group: 'Private & Group', age: 'All Ages',
+    description: 'Discover Zanzibar’s spice heritage on a guided walk through a traditional farm. Learn about cloves, cinnamon, nutmeg and other tropical plants.',
+    features: ['Guided spice farm walk', 'Learn about tropical spices', 'Local agricultural heritage', 'Optional tasting as arranged'],
     included: ['Local spice farm guide', 'Guided plantation experience', 'Educational explanations about spices', 'Spice and plant identification'],
     excluded: ['Transportation', 'Farm entrance fees, unless agreed otherwise', 'Meals and drinks', 'Personal shopping', 'Tips'],
-    images: ['https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/pice1.jpeg', '/images/spice2.jpeg', '/images/spice 3.jpeg']
   },
   '9': {
     id: '9', title: 'The Rock Restaurant Experience', location: 'Michamvi, Zanzibar', rating: 4.8, reviews: 319,
@@ -106,13 +106,13 @@ const toursData = {
     images: ['https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop']
   },
   '10': {
-    id: '10', title: 'Nakupenda Sandbank Paradise', location: 'Nakupenda, Zanzibar', rating: 4.8, reviews: 294,
-    price: 85, duration: '5 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Relax on the stunning Nakupenda Sandbank with white sand, turquoise waters, and fresh seafood BBQ.',
-    features: ['Pristine sandbank', 'Seafood BBQ lunch', 'Swimming in crystal waters', 'Sunbathing'],
+    id: '10', title: 'Nakupenda Sandbank Tour', location: 'Nakupenda, Zanzibar', rating: 4.8, reviews: 294,
+    price: 55, duration: '4–5 Hours', group: 'Private & Group', age: 'All Ages',
+    description: 'Enjoy a boat excursion to Nakupenda Sandbank, with time to relax, swim and snorkel where sea conditions permit.',
+    features: ['Sandbank experience', 'Swimming and relaxation', 'Snorkeling subject to conditions', 'Optional seafood lunch'],
     included: ['Boat excursion, if confirmed', 'Local tour guide', 'Sandbank experience', 'Snorkeling equipment, if confirmed'],
     excluded: ['Seafood lunch unless specified in booking', 'Hotel transfers', 'Personal expenses', 'Tips', 'Additional activities not mentioned in the booking'],
-    images: ['https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/nakupenda1.jpg', '/images/nakupenda2.jpeg', '/images/nakupenda3.jpeg']
   },
   '11': {
     id: '11', title: 'Starfish Watching Adventure', location: 'Zanzibar Sandbank', rating: 4.7, reviews: 176,
@@ -122,13 +122,13 @@ const toursData = {
     images: ['https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop']
   },
   '12': {
-    id: '12', title: 'Salaam Cave Swimming Adventure', location: 'Zanzibar', rating: 4.6, reviews: 112,
-    price: 65, duration: '3 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Swim in a hidden natural freshwater cave surrounded by tropical vegetation—a peaceful paradise.',
-    features: ['Natural freshwater cave', 'Mineral water swimming', 'Cave exploration', 'Tropical surroundings'],
+    id: '12', title: 'Salaam Cave & Turtles Tour', location: 'Southern Zanzibar', rating: 4.6, reviews: 112,
+    price: 30, duration: '1–2 Hours', group: 'Private & Group', age: 'All Ages',
+    description: 'Experience Salaam Cave, observe sea turtles and learn about marine conservation. Swimming is subject to site rules.',
+    features: ['Cave experience', 'Sea turtle conservation', 'Observe the turtles', 'Swimming where permitted'],
     included: ['Local tour guide', 'Guided cave experience', 'Introduction to sea turtle conservation', 'Swimming experience where permitted'],
     excluded: ['Transportation', 'Entrance fees, unless agreed otherwise', 'Meals and drinks', 'Personal expenses', 'Tips'],
-    images: ['https://images.unsplash.com/photo-1448375240586-882707db888b?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=85&w=1200&auto=format&fit=crop']
+    images: ['/images/salamcave1.jpeg', '/images/salamcave2.jpeg', '/images/salamcave3.webp']
   },
   '13': {
     id: '13', title: 'Kuza Cave Cultural Experience', location: 'Jambiani, Zanzibar', rating: 4.7, reviews: 148,
@@ -153,13 +153,24 @@ const toursData = {
   }
 };
 
+const relatedTourIdsByTour = {
+  '1': ['10', '7', '2'],
+  '2': ['8', '7', '4'],
+  '4': ['12', '8', '2'],
+  '7': ['2', '10', '1'],
+  '8': ['2', '4', '12'],
+  '10': ['1', '7', '2'],
+  '12': ['4', '8', '1']
+};
+
 // ==========================================
 // 2. COMPONENT KUU
 // ==========================================
 const TourDetails = () => {
   const { language } = useLanguage();
   const id = window.location.pathname.match(/\/tour\/([^/]+)/)?.[1] || '1';
-  const tour = toursData[id];
+  const availableTourIds = ['1', '2', '4', '7', '8', '10', '12'];
+  const tour = availableTourIds.includes(id) ? toursData[id] : null;
   const [currentImage, setCurrentImage] = useState(0);
   
   const [formData, setFormData] = useState({
@@ -172,7 +183,7 @@ const TourDetails = () => {
     specialRequests: ''
   });
 
-  const whatsappNumber = '255653924851';
+  const whatsappNumber = '255655125014';
   const [bookingReference] = useState(() => createBookingReference());
   const [receiptOpen, setReceiptOpen] = useState(false);
   const bookingFormRef = useRef(null);
@@ -180,6 +191,10 @@ const TourDetails = () => {
   if (!tour) {
     return <NotFound />;
   }
+
+  const relatedTours = (relatedTourIdsByTour[id] || [])
+    .map((relatedId) => toursData[relatedId])
+    .filter(Boolean);
 
   const nextImage = () => setCurrentImage((prev) => (prev + 1) % tour.images.length);
   const prevImage = () => setCurrentImage((prev) => (prev - 1 + tour.images.length) % tour.images.length);
@@ -189,6 +204,7 @@ const TourDetails = () => {
   };
 
   const guestCount = formData.guests === '5+ People' ? null : Number.parseInt(formData.guests, 10);
+  const estimatedTotal = guestCount ? tour.price * guestCount : null;
   const receiptData = {
     reference: bookingReference,
     bookingDate: new Intl.DateTimeFormat(language === 'ru' ? 'ru-RU' : language === 'fr' ? 'fr-FR' : language === 'de' ? 'de-DE' : language === 'it' ? 'it-IT' : 'en-GB', { dateStyle: 'medium' }).format(new Date()),
@@ -199,7 +215,7 @@ const TourDetails = () => {
     travelDate: formData.date || 'Flexible / To be confirmed',
     travelers: formData.guests,
     pricePerPerson: tour.price,
-    totalEstimated: guestCount ? tour.price * guestCount : null,
+    totalEstimated: estimatedTotal,
     totalLabel: guestCount ? 'Estimated total' : 'Total for 5+ travelers',
     customer: {
       fullName: formData.fullName,
@@ -225,7 +241,7 @@ const TourDetails = () => {
     const subjectLabel = language === 'ru' ? 'Запрос на бронирование' : language === 'fr' ? 'Demande de réservation' : language === 'de' ? 'Buchungsanfrage' : language === 'it' ? 'Richiesta di prenotazione' : 'Booking Request';
     const subject = encodeURIComponent(`${subjectLabel} ${bookingReference} – ${language === 'en' ? tour.title : translatePhrase(tour.title, language)}`);
     const body = encodeURIComponent(formatBookingReceiptMessage(receiptData, language));
-    window.location.href = `mailto:cruisinginzanzibar@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@suleshtours.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -411,6 +427,9 @@ const TourDetails = () => {
                 <div className="text-right">
                   <span className="text-3xl font-bold text-[#087443]">${tour.price}.00</span>
                   <span className="text-xs text-gray-500 font-medium"> / person</span>
+                  <p className="mt-1 text-sm font-bold text-[#10243A]" aria-live="polite">
+                    {estimatedTotal !== null ? `Total for ${guestCount}: $${estimatedTotal}.00` : 'Total for 5+ guests: To be confirmed'}
+                  </p>
                 </div>
               </div>
 
@@ -564,25 +583,20 @@ const TourDetails = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { id: '6', title: 'Nungwi Beach & Kitesurfing', desc: 'Beach day & water sports', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=1200&auto=format&fit=crop' },
-            { id: '2', title: 'Stone Town Cultural Tour', desc: 'Explore rich history', img: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=85&w=1200&auto=format&fit=crop' },
-            { id: '4', title: 'Jozani Forest Adventure', desc: 'Experience wildlife', img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?q=85&w=1200&auto=format&fit=crop' },
-            { id: '3', title: 'Safari Blue Adventure', desc: 'Discover ocean beauty', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop' },
-          ].map((item, idx) => (
-            <Link 
-              to={`/tour/${item.id}`} 
-              key={idx} 
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relatedTours.map((item, idx) => (
+            <Link
+              to={`/tour/${item.id}`}
+              key={item.id}
               className={`group relative h-48 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 opacity-0 ${idx % 2 === 0 ? 'animate-slow-left' : 'animate-slow-right'}`}
               style={{ animationDelay: `${idx * 200}ms` }}
             >
-              <img src={item.img} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <img src={item.images[0]} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <div className="absolute bottom-0 left-0 w-full p-4 flex justify-between items-end">
                 <div>
                   <h3 className="text-white font-bold text-lg leading-tight mb-1">{item.title}</h3>
-                  <p className="text-gray-300 text-xs">{item.desc}</p>
+                  <p className="text-gray-300 text-xs">{item.location}</p>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-[#087443] text-white flex items-center justify-center shrink-0 group-hover:bg-[#F5B91B] group-hover:text-[#10243A] transition-colors">
                   <ArrowRight size={16} />

@@ -10,7 +10,7 @@ import heroImages from '../config/heroImages';
 // ==========================================
 // 1. DATA YA SAFARI PACKAGES
 // ==========================================
-const safariPackages = [
+export const safariPackages = [
   {
     id: 1,
     badge: 'Premium',
@@ -284,6 +284,14 @@ const Packages = ({ showHero = true, showDestinations = true }) => {
               </div>
             ))}
           </div>
+
+          {!showDestinations && (
+            <div style={{ textAlign: 'center', marginTop: '40px' }}>
+              <Link to="/safaris" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', borderRadius: '999px', backgroundColor: '#1B4D3E', color: '#fff', padding: '13px 24px', fontWeight: '700', textDecoration: 'none' }}>
+                View All Tanzania Safaris <ArrowRight size={17} />
+              </Link>
+            </div>
+          )}
 
         </div>
 

@@ -136,7 +136,7 @@ const BookingReceipt = ({ open, receipt, onClose, onWhatsApp, onEmail }) => {
 
           <p style={{ marginTop: '16px', textAlign: 'center', fontSize: '11px', lineHeight: '1.6', color: '#888' }}>
             Thank you for choosing Sulesh Tours &amp; Safaris. We will contact you shortly to confirm your request.<br />
-            <a style={{ fontWeight: '600', color: '#1B4D3E' }} href="mailto:info@suleshtours.co.tz">info@suleshtours.co.tz</a> · +255 789 922 539
+            <a style={{ fontWeight: '600', color: '#1B4D3E' }} href="mailto:info@suleshtours.com">info@suleshtours.com</a> · 0655125014
           </p>
         </div>
 

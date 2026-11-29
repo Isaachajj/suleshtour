@@ -2,7 +2,7 @@
 const WhatsAppButton = () => {
   return (
     <a
-      href="https://wa.me/255789922539" // Badilisha na namba yako ya WhatsApp
+      href="https://wa.me/255655125014" // Badilisha na namba yako ya WhatsApp
       target="_blank"
       rel="noopener noreferrer"
       style={{

@@ -1,271 +1,163 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Compass, Heart, Shield, Users,
-  MapPin, Star, MessageCircle, Globe, Sun, Waves, Palmtree, Award
+  ArrowRight, Compass, Heart, MapPin, MessageCircle,
+  ShieldCheck, Sparkles, Star, TreePalm, Users, Waves
 } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '255789922539';
-
-// ==== COUNTER COMPONENT ====
-const Counter = ({ end, suffix = '', duration = 2000 }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting && !started) setStarted(true); },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [started]);
-
-  useEffect(() => {
-    if (!started) return;
-    let startTime = null;
-    const animate = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      setCount(Math.floor(progress * end));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
-  }, [started, end, duration]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-};
+const WHATSAPP_NUMBER = '255655125014';
 
 const AboutUs = () => {
-  // ==== REVEAL ON SCROLL ====
   useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
-    );
-    elements.forEach((el) => observer.observe(el));
+    const elements = document.querySelectorAll('[data-about-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('about-revealed'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('about-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 
-  const stats = [
-    { end: 10, suffix: '+', label: 'Years Experience', icon: <Award size={24} /> },
-    { end: 500, suffix: '+', label: 'Happy Clients', icon: <Users size={24} /> },
-    { end: 50, suffix: '+', label: 'Tour Packages', icon: <Compass size={24} /> },
-    { end: 24, suffix: '/7', label: 'Support Available', icon: <MessageCircle size={24} /> }
-  ];
-
   const values = [
-    { icon: <Heart size={28} />, title: 'Our Mission', desc: 'To provide authentic, memorable and enjoyable travel experiences across Zanzibar and Tanzania through personalized service and local knowledge.' },
-    { icon: <Globe size={28} />, title: 'Our Vision', desc: 'To become a trusted travel partner for visitors discovering the beauty, culture and natural wonders of East Africa.' },
-    { icon: <Shield size={28} />, title: 'Our Values', desc: 'Authenticity, Customer First, Professionalism, Safety and Trust, Respect for Local Culture, Responsible Tourism.' }
+    { icon: <MapPin size={24} />, number: '01', title: 'Local knowledge', description: 'We know the island’s places, culture and rhythms, and help you experience Zanzibar with local insight.' },
+    { icon: <Heart size={24} />, number: '02', title: 'Personal service', description: 'We listen to what matters to you and help shape a trip around your interests and travel plans.' },
+    { icon: <ShieldCheck size={24} />, number: '03', title: 'Care at every step', description: 'From your first question to the day of your experience, our team is here to help.' }
   ];
 
-  const whyUs = [
-    { icon: <MapPin size={24} />, title: 'Local Knowledge', desc: 'Discover beautiful places and hidden gems with local destination knowledge.' },
-    { icon: <Users size={24} />, title: 'Friendly Guides', desc: 'Enjoy your journey with welcoming guides who make your experience special.' },
-    { icon: <Star size={24} />, title: 'Personalized Trips', desc: 'Choose experiences that match your interests, schedule and travel style.' },
-    { icon: <MessageCircle size={24} />, title: 'Booking Assistance', desc: 'Get help with your questions and travel arrangements before your journey.' },
-    { icon: <Waves size={24} />, title: 'Authentic Experiences', desc: 'Experience the beauty, culture and traditions of Zanzibar.' },
-    { icon: <Sun size={24} />, title: 'Island & Safari Adventures', desc: 'Combine tropical island experiences with unforgettable mainland adventures.' }
+  const experiences = [
+    { icon: <Waves size={22} />, title: 'Ocean & island', text: 'Clear water, sandbanks and marine experiences.' },
+    { icon: <Compass size={22} />, title: 'Culture & history', text: 'Stone Town streets, local traditions and spice heritage.' },
+    { icon: <TreePalm size={22} />, title: 'Nature & wildlife', text: 'Forest walks, mangroves and wildlife encounters.' }
   ];
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FCFBF8', fontFamily: '"Montserrat", sans-serif', overflowX: 'hidden' }}>
+    <main className="about-page overflow-hidden bg-[#F7F8F4] font-sans text-[#173B31]">
       <style>{`
-        [data-reveal] { opacity: 0; transform: translateY(50px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.68, 0.22, 1); }
-        [data-reveal].reveal-visible { opacity: 1; transform: translateY(0); }
-        [data-reveal='left'] { transform: translateX(-60px); }
-        [data-reveal='left'].reveal-visible { transform: translateX(0); }
-        [data-reveal='right'] { transform: translateX(60px); }
-        [data-reveal='right'].reveal-visible { transform: translateX(0); }
-        [data-delay='1'] { transition-delay: 0.15s; }
-        [data-delay='2'] { transition-delay: 0.3s; }
-        [data-delay='3'] { transition-delay: 0.45s; }
-        [data-delay='4'] { transition-delay: 0.6s; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-        @keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
-        .float-anim { animation: float 4s ease-in-out infinite; }
-        .pulse-ring::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid #F59E0B; animation: pulse-ring 2s ease-out infinite; }
-        @media (prefers-reduced-motion: reduce) {
-          [data-reveal], .float-anim, .pulse-ring::before { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
-        }
+        @keyframes aboutReveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes aboutDrift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .about-reveal { opacity: 0; transform: translateY(32px); }
+        .about-revealed { animation: aboutReveal .85s cubic-bezier(.2,.7,.2,1) both; }
+        .about-delay-1.about-revealed { animation-delay: .12s; }
+        .about-delay-2.about-revealed { animation-delay: .24s; }
+        .about-delay-3.about-revealed { animation-delay: .36s; }
+        .about-float { animation: aboutDrift 7s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .about-reveal, .about-revealed, .about-float { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; } }
       `}</style>
 
-      {/* ================= 1. OUR STORY (Split-Screen + Overlay Card) ================= */}
-      <section style={{ padding: '100px 24px', maxWidth: '1300px', margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '64px', alignItems: 'center' }}>
-          <div data-reveal="left" style={{ position: 'relative' }}>
-            <div style={{
-              position: 'relative', borderRadius: '30px', overflow: 'hidden',
-              boxShadow: '0 30px 80px rgba(27,77,62,0.2)', transform: 'rotate(-2deg)',
-              transition: 'transform 0.5s ease'
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.transform = 'rotate(0deg) scale(1.02)'}
-            onMouseLeave={(e) => e.currentTarget.style.transform = 'rotate(-2deg) scale(1)'}
-            >
-              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1000&auto=format&fit=crop" alt="Zanzibar" style={{ width: '100%', height: '520px', objectFit: 'cover', display: 'block' }} />
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(27,77,62,0.7), transparent)' }} />
+      <section className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-[#102B25] md:min-h-[560px]">
+        <img src="/images/nakupenda1.jpg" alt="The turquoise waters and sandbank of Zanzibar" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/65 to-[#102B25]/10" />
+        <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
+          <div className="max-w-3xl text-white" data-about-reveal>
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur-md"><Sparkles size={15} /> About Sulesh Tours &amp; Safaris</span>
+            <h1 className="font-serif text-5xl font-bold leading-[1.04] md:text-7xl">We know this place. <span className="text-[#F5B91B]">Let us share it.</span></h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/85 md:text-xl">We are a local team helping visitors discover Zanzibar through island tours, culture, nature and warm personal service.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link to="/zanzibar-tours" className="inline-flex items-center gap-2 rounded-full bg-[#F5B91B] px-6 py-3.5 font-bold text-[#173B31] shadow-xl transition hover:-translate-y-1 hover:bg-white">Explore our tours <ArrowRight size={17} /></Link>
+              <Link to="/request-quote" className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur transition hover:bg-white hover:text-[#173B31]">Plan a custom trip</Link>
             </div>
-            <div className="float-anim" style={{
-              position: 'absolute', bottom: '-20px', right: '-10px', backgroundColor: '#fff',
-              borderRadius: '20px', padding: '24px 28px', boxShadow: '0 20px 50px rgba(0,0,0,0.15)',
-              display: 'flex', alignItems: 'center', gap: '16px'
-            }}>
-              <div className="pulse-ring" style={{ position: 'relative', width: '56px', height: '56px', borderRadius: '50%', backgroundColor: '#1B4D3E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Award size={26} color="#F59E0B" />
-              </div>
-              <div>
-                <p style={{ margin: 0, fontSize: '22px', fontWeight: '800', color: '#1B4D3E' }}>100% Local</p>
-                <p style={{ margin: 0, fontSize: '13px', color: '#777' }}>Island Experts</p>
-              </div>
-            </div>
-          </div>
-
-          <div data-reveal="right">
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 18px', borderRadius: '999px', backgroundColor: 'rgba(27,77,62,0.08)', color: '#1B4D3E', fontWeight: '700', letterSpacing: '2px', fontSize: '12px', marginBottom: '24px' }}>
-              <Compass size={15} /> OUR STORY
-            </div>
-            <h2 style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: '700', color: '#1B4D3E', marginBottom: '28px', lineHeight: '1.2' }}>
-              A Journey of Passion <br /><span style={{ color: '#F59E0B' }}>& Adventure</span>
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', color: '#555', lineHeight: '1.9', fontSize: '16px' }}>
-              <p><strong style={{ color: '#1B4D3E' }}>Sulesh Tours & Safaris</strong> was born from a deep love for our beautiful island. Our mission is simple: to share the magic of Zanzibar and Tanzania with travelers from around the world.</p>
-              <p>Our team is made up of passionate local experts who know the beauty of our destinations, from the historic streets of Stone Town to the beautiful waters around Mnemba Island.</p>
-              <p>Whether you are looking for a relaxing beach escape, a cultural experience or an exciting wildlife safari, we are here to help you create unforgettable memories.</p>
-            </div>
-            <Link to="/safaris" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', backgroundColor: '#1B4D3E', color: '#fff', fontWeight: '700', padding: '18px 36px', borderRadius: '999px', marginTop: '36px', textDecoration: 'none', transition: 'all 0.3s ease', boxShadow: '0 15px 35px rgba(27,77,62,0.3)' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#F59E0B'; e.currentTarget.style.color = '#1B4D3E'; e.currentTarget.style.transform = 'translateY(-4px)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1B4D3E'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-              Discover Our Tours <ArrowRight size={18} />
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* ================= 2. STATS (Kadi 4 zenye Icon na Mistari) ================= */}
-      <section style={{ padding: '80px 24px', background: 'linear-gradient(135deg, #1B4D3E 0%, #0F2E25 100%)', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px', position: 'relative', zIndex: 2 }}>
-          {stats.map((stat, i) => (
-            <div key={i} data-reveal="up" data-delay={i + 1} style={{
-              backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: '20px', padding: '32px 24px',
-              textAlign: 'center', color: '#fff', border: '1px solid rgba(255,255,255,0.1)',
-              transition: 'all 0.4s ease'
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-8px)'; e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.borderColor = 'rgba(245,158,11,0.4)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; }}
-            >
-              <span style={{ display: 'inline-flex', width: '56px', height: '56px', borderRadius: '16px', backgroundColor: 'rgba(245,158,11,0.15)', color: '#F59E0B', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>{stat.icon}</span>
-              <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: '800', color: '#F59E0B', margin: 0, lineHeight: 1 }}>
-                <Counter end={stat.end} suffix={stat.suffix} />
-              </h3>
-              <p style={{ marginTop: '8px', fontSize: '13px', letterSpacing: '2px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>{stat.label}</p>
-              <div style={{ width: '40px', height: '3px', backgroundColor: '#F59E0B', margin: '16px auto 0', borderRadius: '999px' }} />
+      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:items-center">
+        <div className="relative min-h-[430px] md:min-h-[520px] lg:col-span-6" data-about-reveal>
+          <div className="absolute left-0 top-0 h-[76%] w-[78%] overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(23,59,49,.2)]">
+            <img src="/images/mnemba1.jpeg" alt="Mnemba Atoll in Zanzibar" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+          </div>
+          <div className="absolute bottom-0 right-0 h-[56%] w-[58%] overflow-hidden rounded-[26px] border-[7px] border-[#F7F8F4] shadow-[0_22px_50px_rgba(23,59,49,.18)]">
+            <img src="/images/town1.jpeg" alt="Historic Stone Town" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+          </div>
+          <div className="about-float absolute bottom-[43%] left-[48%] rounded-2xl border border-white/15 bg-[#173B31] px-5 py-4 text-white shadow-2xl md:left-[52%]">
+            <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F5B91B] text-[#173B31]"><TreePalm size={23} /></span><div><strong className="block text-base">Rooted in Zanzibar</strong><span className="text-xs text-white/70">Local people, local insight</span></div></div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6" data-about-reveal>
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.22em] text-[#A66B00]"><Compass size={15} /> Our story</span>
+          <h2 className="mt-4 font-serif text-4xl font-bold leading-tight text-[#173B31] md:text-5xl">Travel feels different when it’s shared by locals.</h2>
+          <p className="mt-6 text-base leading-8 text-gray-600"><strong className="text-[#173B31]">Sulesh Tours &amp; Safaris</strong> was created from a love for Zanzibar and a desire to share its beauty with visitors from around the world.</p>
+          <p className="mt-4 text-base leading-8 text-gray-600">From the history of Stone Town to the clear water around Mnemba, our team helps guests find experiences that fit their interests, dates and way of travelling.</p>
+          <p className="mt-4 text-base leading-8 text-gray-600">We believe a memorable trip comes from thoughtful planning, friendly local guidance and genuine connections with the places you visit.</p>
+          <div className="mt-8 flex items-center gap-3 border-t border-[#173B31]/10 pt-6">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2EC] text-[#087443]"><Users size={23} /></div>
+            <p className="max-w-md text-sm font-semibold leading-6 text-[#173B31]">A welcoming local team, ready to help you make the most of your time in Zanzibar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#173B31] px-6 py-14 text-white md:px-10 md:py-16">
+        <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-3">
+          {[
+            { number: '07', title: 'Zanzibar tours', text: 'A handpicked range of island experiences' },
+            { number: '03', title: 'Ways to explore', text: 'Ocean, culture and nature' },
+            { number: '01', title: 'Local team', text: 'Personal help from planning to trip day' }
+          ].map((item, index) => (
+            <div key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} rounded-2xl border border-white/10 bg-white/[.06] p-6 md:p-8`}>
+              <span className="font-serif text-5xl font-bold text-[#F5B91B]">{item.number}</span>
+              <h3 className="mt-3 text-lg font-bold text-white">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-white/65">{item.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ================= 3. MISSION, VISION, VALUES (Kadi 3 Zenye Namba Kubwa) ================= */}
-      <section style={{ padding: '100px 24px', backgroundColor: '#FCFBF8' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }} data-reveal="up">
-            <h2 style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700', color: '#1B4D3E', marginBottom: '16px' }}>What Drives Us</h2>
-            <p style={{ color: '#666', maxWidth: '600px', margin: '0 auto' }}>Our mission, vision and values shape every journey we create for you.</p>
-          </div>
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <div className="mx-auto mb-12 max-w-2xl text-center" data-about-reveal>
+          <span className="text-xs font-extrabold uppercase tracking-[.22em] text-[#A66B00]">What guides us</span>
+          <h2 className="mt-3 font-serif text-4xl font-bold text-[#173B31] md:text-5xl">A thoughtful way to travel</h2>
+          <p className="mt-4 leading-7 text-gray-600">Our work is shaped by the people, places and experiences that make Zanzibar special.</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {values.map((item, index) => (
+            <article key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} group rounded-[24px] border border-[#173B31]/[.07] bg-white p-7 shadow-[0_12px_35px_rgba(23,59,49,.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(23,59,49,.13)] md:p-8`}>
+              <div className="mb-8 flex items-center justify-between"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF2EC] text-[#087443] transition duration-500 group-hover:rotate-[-7deg] group-hover:bg-[#F5B91B]">{item.icon}</span><span className="font-serif text-3xl font-bold text-[#E5EAE5]">{item.number}</span></div>
+              <h3 className="font-serif text-2xl font-bold text-[#173B31]">{item.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-gray-600">{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px' }}>
-            {values.map((item, i) => (
-              <div key={i} data-reveal="up" data-delay={i + 1} style={{
-                position: 'relative', backgroundColor: '#fff', borderRadius: '24px', padding: '40px 32px',
-                boxShadow: '0 15px 40px rgba(27,77,62,0.08)', border: '1px solid rgba(27,77,62,0.08)',
-                overflow: 'hidden', transition: 'all 0.4s ease'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-8px)'; e.currentTarget.style.boxShadow = '0 25px 60px rgba(27,77,62,0.15)'; e.currentTarget.style.borderColor = 'rgba(245,158,11,0.3)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 15px 40px rgba(27,77,62,0.08)'; e.currentTarget.style.borderColor = 'rgba(27,77,62,0.08)'; }}
-              >
-                <span style={{ position: 'absolute', top: '20px', right: '24px', fontFamily: '"Playfair Display", serif', fontSize: '80px', fontWeight: '700', color: 'rgba(27,77,62,0.05)', lineHeight: 1 }}>0{i + 1}</span>
-                <div style={{ position: 'relative', zIndex: 1 }}>
-                  <span style={{ display: 'inline-flex', width: '64px', height: '64px', borderRadius: '18px', backgroundColor: 'rgba(27,77,62,0.08)', color: '#1B4D3E', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>{item.icon}</span>
-                  <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '26px', fontWeight: '700', color: '#1B4D3E', marginBottom: '12px' }}>{item.title}</h3>
-                  <p style={{ color: '#666', fontSize: '15px', lineHeight: '1.8', margin: 0 }}>{item.desc}</p>
-                </div>
-                <div style={{ width: '48px', height: '3px', background: 'linear-gradient(90deg, #1B4D3E, #F59E0B)', borderRadius: '999px', marginTop: '24px' }} />
+      <section className="bg-[#EEF3EE] px-6 py-16 md:px-10 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-about-reveal>
+            <div><span className="text-xs font-extrabold uppercase tracking-[.22em] text-[#A66B00]">Discover with us</span><h2 className="mt-3 font-serif text-4xl font-bold text-[#173B31] md:text-5xl">Three sides of Zanzibar</h2></div>
+            <p className="max-w-lg leading-7 text-gray-600">Choose the kind of experience that calls to you. We’ll help you find the right tour.</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {experiences.map((item, index) => (
+              <div key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} flex gap-4 rounded-2xl border border-white bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg`}>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#173B31] text-[#F5B91B]">{item.icon}</span>
+                <div><h3 className="font-bold text-[#173B31]">{item.title}</h3><p className="mt-2 text-sm leading-6 text-gray-600">{item.text}</p></div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= 4. WHY TRAVEL WITH US (Gridi 6 Kadi) ================= */}
-      <section style={{ padding: '100px 24px', background: 'linear-gradient(135deg, #EAF8F5 0%, #FFF7E5 100%)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }} data-reveal="up">
-            <h2 style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700', color: '#1B4D3E', marginBottom: '16px' }}>Why Travel With Us</h2>
-            <p style={{ color: '#666', maxWidth: '600px', margin: '0 auto' }}>Discover the difference of exploring Zanzibar and Tanzania with a team that cares.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-            {whyUs.map((item, i) => (
-              <div key={i} data-reveal="up" data-delay={(i % 6) + 1} style={{
-                backgroundColor: '#fff', borderRadius: '20px', padding: '32px 28px',
-                boxShadow: '0 10px 30px rgba(27,77,62,0.06)', border: '1px solid rgba(27,77,62,0.08)',
-                transition: 'all 0.4s ease', position: 'relative', overflow: 'hidden'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-8px)'; e.currentTarget.style.boxShadow = '0 25px 50px rgba(27,77,62,0.12)'; e.currentTarget.style.borderColor = 'rgba(245,158,11,0.3)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 30px rgba(27,77,62,0.06)'; e.currentTarget.style.borderColor = 'rgba(27,77,62,0.08)'; }}
-              >
-                <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '4px', background: 'linear-gradient(90deg, #1B4D3E, #F59E0B)' }} />
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
-                  <span style={{ display: 'inline-flex', width: '56px', height: '56px', borderRadius: '16px', backgroundColor: 'rgba(27,77,62,0.08)', color: '#1B4D3E', alignItems: 'center', justifyContent: 'center' }}>{item.icon}</span>
-                  <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '20px', fontWeight: '700', color: '#1B4D3E', margin: 0 }}>{item.title}</h3>
-                </div>
-                <p style={{ color: '#666', fontSize: '14px', lineHeight: '1.7', margin: 0 }}>{item.desc}</p>
-              </div>
-            ))}
+      <section className="relative isolate overflow-hidden bg-[#102B25] px-6 py-20 text-center md:px-10 md:py-28">
+        <img src="/images/jozani1.jpeg" alt="Green mangrove forest in Zanzibar" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/85 to-[#102B25]/75" />
+        <div className="mx-auto max-w-3xl" data-about-reveal>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur"><Star size={14} /> Your island story starts here</span>
+          <h2 className="mt-6 font-serif text-4xl font-bold leading-tight text-white md:text-6xl">Come experience Zanzibar with us.</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/75 md:text-lg">Tell us what you would love to see and our local team will help you plan your next island experience.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/zanzibar-tours" className="inline-flex items-center gap-2 rounded-full bg-[#F5B91B] px-7 py-4 font-bold text-[#173B31] shadow-lg transition hover:-translate-y-1 hover:bg-white">Explore Zanzibar tours <ArrowRight size={17} /></Link>
+            <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/10 px-7 py-4 font-bold text-white backdrop-blur transition hover:bg-white hover:text-[#173B31]"><MessageCircle size={17} /> Talk to our team</a>
           </div>
         </div>
       </section>
-
-      {/* ================= 5. FINAL CTA (Picha ya Background + Vitufe 2) ================= */}
-      <section style={{
-        position: 'relative', padding: '120px 24px', overflow: 'hidden', textAlign: 'center',
-        backgroundImage: 'linear-gradient(rgba(15,46,37,0.85), rgba(15,46,37,0.85)), url("https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=2000&auto=format&fit=crop")',
-        backgroundSize: 'cover', backgroundPosition: 'center'
-      }}>
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '800px', margin: '0 auto' }} data-reveal="up">
-          <Palmtree size={48} color="#F59E0B" style={{ margin: '0 auto 24px' }} />
-          <h2 style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '24px' }}>
-            Ready to Explore <br /><span style={{ color: '#F59E0B', fontStyle: 'italic' }}>Zanzibar & Tanzania?</span>
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '18px', lineHeight: '1.8', maxWidth: '600px', margin: '0 auto 40px' }}>
-            Let us help you plan an unforgettable trip through Zanzibar and Tanzania.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
-            <Link to="/zanzibar-tours" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', borderRadius: '999px', padding: '16px 32px', backgroundColor: '#F59E0B', color: '#1B4D3E', fontWeight: 700, textDecoration: 'none', transition: 'all 0.3s ease' }}
-            onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 15px 35px rgba(245,158,11,0.5)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
-            >
-              Explore Our Tours <ArrowRight size={18} />
-            </Link>
-            <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', border: '2px solid #fff', borderRadius: '999px', padding: '16px 32px', color: '#fff', fontWeight: 700, textDecoration: 'none', transition: 'all 0.3s ease' }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fff'; e.currentTarget.style.color = '#1B4D3E'; e.currentTarget.style.transform = 'translateY(-4px)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.transform = 'translateY(0)'; }}
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   );
 };
 

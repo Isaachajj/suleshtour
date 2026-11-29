@@ -1,315 +1,169 @@
-// src/pages/ContactUs.jsx
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  MessageCircle,
-  Send,
-  ArrowRight,
-  CheckCircle2
+  ArrowRight, CheckCircle2, Clock, Mail, MapPin, MessageCircle,
+  Phone, Send, Sparkles
 } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '255789922539';
-const BUSINESS_EMAIL = 'info@suleshtours.co.tz';
+const WHATSAPP_NUMBER = '255655125014';
+const BUSINESS_EMAIL = 'info@suleshtours.com';
+
+const contactOptions = [
+  { icon: <Phone size={21} />, label: 'Call or WhatsApp', value: '0655125014', href: 'https://wa.me/255655125014', detail: 'We are happy to help plan your trip.' },
+  { icon: <Mail size={21} />, label: 'Send us an email', value: BUSINESS_EMAIL, href: `mailto:${BUSINESS_EMAIL}`, detail: 'Tell us what kind of experience you want.' },
+  { icon: <MapPin size={21} />, label: 'Find us', value: 'Amani, Zanzibar, Tanzania', href: 'https://maps.google.com/?q=Amani+Zanzibar+Tanzania', detail: 'Local travel experts, based on the island.' }
+];
 
 const ContactUs = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: 'General Inquiry',
-    message: ''
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const message = `Hello Sulesh Tours & Safaris!\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
-  };
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: 'General Inquiry', message: '' });
 
   useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]');
+    const elements = document.querySelectorAll('[data-contact-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('contact-revealed'));
+      return undefined;
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('reveal-visible');
+          entry.target.classList.add('contact-revealed');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
-    elements.forEach((el) => observer.observe(el));
+    }, { threshold: 0.15 });
+    elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 
+  const handleChange = (event) => setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const message = `Hello Sulesh Tours & Safaris!\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  };
+
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FCFBF8', fontFamily: '"Montserrat", sans-serif' }}>
+    <main className="contact-page overflow-hidden bg-[#F7F8F4] font-sans text-[#173B31]">
       <style>{`
-        [data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.68, 0.22, 1); }
-        [data-reveal].reveal-visible { opacity: 1; transform: translateY(0); }
+        @keyframes contactRise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes contactFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+        @keyframes contactFormIn { 0% { opacity: 0; transform: translateX(130px) scale(.96); } 70% { opacity: 1; transform: translateX(-7px) scale(1.005); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+        @keyframes contactGlow { 0%, 100% { opacity: .35; transform: scale(.96); } 50% { opacity: .7; transform: scale(1.04); } }
+        .contact-reveal { opacity: 0; transform: translateY(30px); }
+        .contact-revealed { animation: contactRise .9s cubic-bezier(.2,.7,.2,1) both; }
+        .contact-card-float { animation: contactFloat 7s ease-in-out infinite; }
+        .contact-form-enter { animation: contactFormIn 1.45s cubic-bezier(.18,.75,.25,1) .2s both; }
+        .contact-hero-glow { animation: contactGlow 8s ease-in-out infinite; }
+        .contact-revealed[data-delay='1'] { animation-delay: .12s; }
+        .contact-revealed[data-delay='2'] { animation-delay: .28s; }
+        .contact-revealed[data-delay='3'] { animation-delay: .44s; }
+        @media (max-width: 800px) { .contact-form-enter { animation-name: contactRise; animation-duration: 1.1s; } }
         @media (prefers-reduced-motion: reduce) {
-          [data-reveal] { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+          .contact-reveal, .contact-revealed, .contact-card-float, .contact-form-enter, .contact-hero-glow { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
         }
       `}</style>
 
-      {/* ================= 1. SPLIT-SCREEN HERO (Tofauti na Nungwi) ================= */}
-      <section style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-        minHeight: '85vh',
-        backgroundColor: '#1B4D3E',
-      }}>
-        {/* Upande wa Kushoto: Maandishi (Kijani Cheusi) */}
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '80px 8vw',
-          color: '#fff'
-        }}>
-          <span style={{
-            color: '#F59E0B',
-            fontSize: '12px',
-            fontWeight: '700',
-            letterSpacing: '4px',
-            textTransform: 'uppercase',
-            marginBottom: '24px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '12px'
-          }}>
-            <span style={{ width: '40px', height: '2px', backgroundColor: '#F59E0B' }}></span>
-            GET IN TOUCH
-          </span>
-
-          <h1 style={{
-            fontFamily: '"Playfair Display", serif',
-            fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
-            fontWeight: '700',
-            lineHeight: '1.1',
-            marginBottom: '24px'
-          }}>
-            Let's Plan Your <br />
-            <span style={{ color: '#F59E0B', fontStyle: 'italic' }}>Dream Escape</span>
-          </h1>
-
-          <p style={{
-            fontSize: '17px',
-            color: 'rgba(255,255,255,0.8)',
-            lineHeight: '1.8',
-            marginBottom: '40px',
-            maxWidth: '500px'
-          }}>
-            Whether it's a safari on the mainland or a beach holiday in Zanzibar, our local experts are here to craft your perfect journey.
-          </p>
-
-          {/* Quick Contact Info - Mpangilio tofauti */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {[
-              { icon: <Phone size={20} />, text: '+255 789 922 539', label: 'Call Us' },
-              { icon: <Mail size={20} />, text: BUSINESS_EMAIL, label: 'Email Us' },
-              { icon: <MapPin size={20} />, text: 'Nungwi Beach, Zanzibar', label: 'Visit Us' },
-            ].map((item, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <span style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  width: '48px', height: '48px', borderRadius: '12px',
-                  backgroundColor: 'rgba(245, 158, 11, 0.15)', color: '#F59E0B'
-                }}>
-                  {item.icon}
-                </span>
-                <div>
-                  <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.5)', margin: 0, textTransform: 'uppercase', letterSpacing: '1px' }}>{item.label}</p>
-                  <p style={{ fontSize: '16px', fontWeight: '600', margin: 0 }}>{item.text}</p>
-                </div>
-              </div>
-            ))}
+      <section className="relative isolate min-h-[540px] overflow-hidden bg-[#12382E] md:min-h-[600px]">
+        <img src="/images/nakupenda1.jpg" alt="Clear blue water at Nakupenda Sandbank" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/75 to-[#102B25]/20" />
+        <div className="contact-hero-glow pointer-events-none absolute -right-20 top-12 -z-10 h-80 w-80 rounded-full bg-[#F5B91B]/20 blur-3xl" />
+        <div className="mx-auto grid min-h-[540px] max-w-7xl items-center gap-12 px-6 py-16 md:min-h-[600px] md:grid-cols-12 md:px-10">
+          <div className="md:col-span-8">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur-md">
+              <Sparkles size={15} /> Local team, here for you
+            </div>
+            <h1 className="max-w-4xl font-serif text-5xl font-bold leading-[1.04] text-white md:text-7xl">Let’s make your <span className="text-[#F5B91B]">Zanzibar story</span> happen.</h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 md:text-xl">Tell us what you have in mind. Our local team can help you find the right island tour, safari or custom trip.</p>
+            <a href="#send-message" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#F5B91B] px-7 py-4 font-bold text-[#173B31] shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-white">
+              Start planning <ArrowRight size={18} />
+            </a>
           </div>
-        </div>
-
-        {/* Upande wa Kulia: Picha (Inagusa kingo) */}
-        <div style={{ position: 'relative', minHeight: '400px' }}>
-          <img
-            src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=85&w=1200&auto=format&fit=crop"
-            alt="Zanzibar Beach"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
-          />
-          {/* Overlay ndogo kwa ajili ya kuunganisha rangi */}
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #1B4D3E 0%, transparent 30%)' }} />
-        </div>
-      </section>
-
-      {/* ================= 2. FOMU NA PICHA (Floating Card Design) ================= */}
-      <section style={{ padding: '0 24px', marginTop: '-80px', position: 'relative', zIndex: 10, paddingBottom: '80px' }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-          backgroundColor: '#fff',
-          borderRadius: '24px',
-          overflow: 'hidden',
-          boxShadow: '0 30px 80px rgba(0,0,0,0.1)'
-        }}>
-          {/* Picha ya Kushoto */}
-          <div style={{ position: 'relative', minHeight: '500px' }}>
-            <img
-              src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1000&auto=format&fit=crop"
-              alt="Zanzibar Ocean"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
-            />
-            <div style={{
-              position: 'absolute', inset: 0,
-              background: 'linear-gradient(to top, rgba(27,77,62,0.95), rgba(27,77,62,0.3))',
-              display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
-              padding: '40px', color: '#fff'
-            }}>
-              <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '32px', marginBottom: '12px' }}>
-                We're Here to Help
-              </h3>
-              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '15px', lineHeight: '1.6' }}>
-                Get in touch and let's create an itinerary that matches your dreams.
-              </p>
+          <div className="hidden md:col-span-4 md:flex md:justify-end">
+            <div className="contact-card-float max-w-[260px] rounded-[28px] border border-white/25 bg-white/10 p-6 text-white shadow-2xl backdrop-blur-lg">
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F5B91B] text-[#173B31]"><MessageCircle size={27} /></div>
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#FFD16A]">Quick response</p>
+              <p className="mt-2 font-serif text-2xl font-bold">Talk to a real local expert</p>
+              <p className="mt-3 text-sm leading-6 text-white/75">Share your dates and interests. We’ll help you shape the trip.</p>
             </div>
           </div>
-
-          {/* Fomu ya Kulia */}
-          <div style={{ padding: '48px 40px' }}>
-            <h2 style={{
-              fontFamily: '"Playfair Display", serif',
-              fontSize: '32px',
-              color: '#1B4D3E',
-              marginBottom: '8px'
-            }}>
-              Send a Message
-            </h2>
-            <p style={{ color: '#888', fontSize: '14px', marginBottom: '32px' }}>
-              Fill out the form below and we'll reply within 24 hours.
-            </p>
-
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#1B4D3E', marginBottom: '8px' }}>Full Name *</label>
-                <input required name="name" value={formData.name} onChange={handleChange} type="text" placeholder="John Doe"
-                  style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#F9FAFB', fontSize: '15px', outline: 'none', transition: 'border 0.3s' }}
-                  onFocus={(e) => e.currentTarget.style.borderColor = '#1B4D3E'} onBlur={(e) => e.currentTarget.style.borderColor = '#e5e7eb'}
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#1B4D3E', marginBottom: '8px' }}>Email *</label>
-                  <input required name="email" value={formData.email} onChange={handleChange} type="email" placeholder="john@email.com"
-                    style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#F9FAFB', fontSize: '15px', outline: 'none', transition: 'border 0.3s' }}
-                    onFocus={(e) => e.currentTarget.style.borderColor = '#1B4D3E'} onBlur={(e) => e.currentTarget.style.borderColor = '#e5e7eb'}
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#1B4D3E', marginBottom: '8px' }}>Phone</label>
-                  <input name="phone" value={formData.phone} onChange={handleChange} type="tel" placeholder="+255..."
-                    style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#F9FAFB', fontSize: '15px', outline: 'none', transition: 'border 0.3s' }}
-                    onFocus={(e) => e.currentTarget.style.borderColor = '#1B4D3E'} onBlur={(e) => e.currentTarget.style.borderColor = '#e5e7eb'}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#1B4D3E', marginBottom: '8px' }}>Subject</label>
-                <select name="subject" value={formData.subject} onChange={handleChange}
-                  style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#F9FAFB', fontSize: '15px', outline: 'none' }}>
-                  <option>General Inquiry</option>
-                  <option>Zanzibar Tours</option>
-                  <option>Tanzania Safari</option>
-                  <option>Custom Package</option>
-                </select>
-              </div>
-
-              <div>
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#1B4D3E', marginBottom: '8px' }}>Message *</label>
-                <textarea required name="message" value={formData.message} onChange={handleChange} rows="4" placeholder="Tell us about your dream trip..."
-                  style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#F9FAFB', fontSize: '15px', outline: 'none', resize: 'vertical', transition: 'border 0.3s' }}
-                  onFocus={(e) => e.currentTarget.style.borderColor = '#1B4D3E'} onBlur={(e) => e.currentTarget.style.borderColor = '#e5e7eb'}
-                />
-              </div>
-
-              <button type="submit"
-                style={{
-                  width: '100%', padding: '16px', borderRadius: '8px', backgroundColor: '#F59E0B', color: '#1B4D3E',
-                  fontWeight: '700', fontSize: '16px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
-                  transition: 'all 0.3s ease', boxShadow: '0 10px 20px rgba(245,158,11,0.3)'
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#D97706'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#F59E0B'; e.currentTarget.style.transform = 'translateY(0)'; }}
-              >
-                Send via WhatsApp <Send size={18} />
-              </button>
-            </form>
-          </div>
         </div>
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#F7F8F4] to-transparent" />
       </section>
 
-      {/* ================= 3. WHY CONTACT US (Mpangilio tofauti) ================= */}
-      <section style={{ padding: '0 24px 80px', backgroundColor: '#FCFBF8' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-            {[
-              { icon: <Clock size={24} />, title: 'Fast Response', text: 'We reply to all inquiries within 24 hours.' },
-              { icon: <CheckCircle2 size={24} />, title: 'Expert Advice', text: 'Get personalized recommendations from local experts.' },
-              { icon: <MessageCircle size={24} />, title: '24/7 Support', text: 'Our team is available to assist you anytime.' }
-            ].map((item, i) => (
-              <div key={i} style={{
-                display: 'flex', gap: '16px', padding: '24px', borderRadius: '16px',
-                borderLeft: '4px solid #F59E0B', backgroundColor: '#fff', boxShadow: '0 5px 20px rgba(0,0,0,0.03)'
-              }}>
-                <span style={{ color: '#1B4D3E', flexShrink: 0 }}>{item.icon}</span>
-                <div>
-                  <h4 style={{ margin: '0 0 8px', color: '#1B4D3E', fontSize: '18px', fontWeight: '700' }}>{item.title}</h4>
-                  <p style={{ margin: 0, color: '#777', fontSize: '14px', lineHeight: '1.6' }}>{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= 4. FULL-WIDTH MAP (Inagusa kingo zote) ================= */}
-      <section style={{ width: '100%', height: '450px', position: 'relative' }}>
-        <iframe
-          title="Sulesh Tours Location"
-          src="https://www.google.com/maps?q=Nungwi,Beach,Zanzibar&output=embed"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          loading="lazy"
-          allowFullScreen
-        />
-        {/* Kadi ndogo inayoelea juu ya ramani */}
-        <div style={{
-          position: 'absolute', top: '50%', left: '10%', transform: 'translateY(-50%)',
-          backgroundColor: '#1B4D3E', color: '#fff', padding: '32px', borderRadius: '16px',
-          maxWidth: '320px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)'
-        }}>
-          <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '24px', margin: '0 0 12px' }}>Visit Our Office</h3>
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '14px', margin: '0 0 20px', lineHeight: '1.6' }}>
-            Nungwi Beach, Zanzibar<br />Tanzania
-          </p>
-          <a href="https://wa.me/255789922539" target="_blank" rel="noreferrer" style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#F59E0B',
-            fontSize: '14px', fontWeight: '700', textDecoration: 'none'
-          }}>
-            Get Directions <ArrowRight size={16} />
+      <section className="relative z-10 mx-auto -mt-2 grid max-w-7xl gap-4 px-5 pb-14 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
+        {contactOptions.map((item, index) => (
+          <a key={item.label} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined} data-contact-reveal data-delay={index + 1} className="contact-reveal group rounded-2xl border border-[#173B31]/5 bg-white p-6 shadow-[0_14px_40px_rgba(23,59,49,.08)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(23,59,49,.15)]">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2EC] text-[#087443] transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-[#F5B91B]">{item.icon}</div>
+            <p className="text-xs font-bold uppercase tracking-[.15em] text-gray-400">{item.label}</p>
+            <h2 className="mt-1 break-words font-serif text-xl font-bold text-[#173B31]">{item.value}</h2>
+            <p className="mt-2 text-sm leading-6 text-gray-500">{item.detail}</p>
           </a>
+        ))}
+      </section>
+
+      <section id="send-message" className="mx-auto grid max-w-7xl scroll-mt-10 items-stretch gap-8 px-5 pb-20 md:px-10 lg:grid-cols-12">
+        <div data-contact-reveal className="contact-reveal relative isolate flex min-h-[400px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#173B31] p-8 text-white shadow-xl md:min-h-[620px] md:p-10 lg:col-span-5">
+          <img src="/images/mnemba1.jpeg" alt="Mnemba Atoll waters" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102B25] via-[#102B25]/60 to-[#102B25]/25" />
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-[#FFD16A] backdrop-blur"><MapPin size={14} /> Amani, Zanzibar, Tanzania</span>
+            <h2 className="mt-8 max-w-sm font-serif text-4xl font-bold leading-tight md:text-5xl">A great journey starts with a conversation.</h2>
+          </div>
+          <div className="mt-12 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
+            <div className="flex items-center gap-3"><Clock size={20} className="text-[#FFD16A]" /><div><p className="text-sm font-bold">We’re ready when you are</p><p className="mt-1 text-xs text-white/70">Send your request any time.</p></div></div>
+          </div>
+        </div>
+
+        <div className="contact-form-enter rounded-[28px] border border-[#173B31]/5 bg-white p-6 shadow-[0_24px_70px_rgba(23,59,49,.12)] md:p-10 lg:col-span-7">
+          <div className="mb-8">
+            <span className="text-xs font-extrabold uppercase tracking-[.2em] text-[#A66B00]">We’d love to hear from you</span>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-[#173B31] md:text-4xl">Send us a message</h2>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-gray-500">Fill in the details and your message will open in WhatsApp, ready for you to send to our team.</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="contact-name" className="mb-2 block text-sm font-bold text-[#173B31]">Full name <span className="text-[#B87900]">*</span></label>
+              <input id="contact-name" required name="name" value={formData.name} onChange={handleChange} type="text" autoComplete="name" placeholder="Your name" className="w-full rounded-xl border border-gray-200 bg-[#FAFBF9] px-4 py-3.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#087443] focus:bg-white focus:ring-4 focus:ring-[#087443]/10" />
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-bold text-[#173B31]">Email <span className="text-[#B87900]">*</span></label>
+                <input id="contact-email" required name="email" value={formData.email} onChange={handleChange} type="email" autoComplete="email" placeholder="you@example.com" className="w-full rounded-xl border border-gray-200 bg-[#FAFBF9] px-4 py-3.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#087443] focus:bg-white focus:ring-4 focus:ring-[#087443]/10" />
+              </div>
+              <div>
+                <label htmlFor="contact-phone" className="mb-2 block text-sm font-bold text-[#173B31]">Phone <span className="font-normal text-gray-400">(optional)</span></label>
+                <input id="contact-phone" name="phone" value={formData.phone} onChange={handleChange} type="tel" autoComplete="tel" placeholder="+255..." className="w-full rounded-xl border border-gray-200 bg-[#FAFBF9] px-4 py-3.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#087443] focus:bg-white focus:ring-4 focus:ring-[#087443]/10" />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="contact-subject" className="mb-2 block text-sm font-bold text-[#173B31]">What can we help with?</label>
+              <select id="contact-subject" name="subject" value={formData.subject} onChange={handleChange} className="w-full rounded-xl border border-gray-200 bg-[#FAFBF9] px-4 py-3.5 text-sm outline-none transition focus:border-[#087443] focus:bg-white focus:ring-4 focus:ring-[#087443]/10">
+                <option>General Inquiry</option><option>Zanzibar Tours</option><option>Tanzania Safari</option><option>Custom Package</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-bold text-[#173B31]">Your message <span className="text-[#B87900]">*</span></label>
+              <textarea id="contact-message" required name="message" value={formData.message} onChange={handleChange} rows="5" placeholder="Tell us where you’d like to go, when you’re travelling, or what you’d like help with..." className="w-full resize-y rounded-xl border border-gray-200 bg-[#FAFBF9] px-4 py-3.5 text-sm leading-6 outline-none transition placeholder:text-gray-400 focus:border-[#087443] focus:bg-white focus:ring-4 focus:ring-[#087443]/10" />
+            </div>
+            <button type="submit" className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#087443] px-6 py-4 font-bold text-white shadow-lg shadow-[#087443]/20 transition duration-300 hover:-translate-y-1 hover:bg-[#F5B91B] hover:text-[#173B31]">
+              Send via WhatsApp <Send size={17} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </button>
+            <p className="flex items-center justify-center gap-2 text-center text-xs text-gray-400"><CheckCircle2 size={14} className="text-[#087443]" /> Your message opens in WhatsApp for you to review and send.</p>
+          </form>
         </div>
       </section>
 
-
-    </div>
+      <section className="relative mt-12 h-[840px] overflow-hidden md:h-[920px]">
+        <iframe title="Sulesh Tours location in Amani, Zanzibar, Tanzania" src="https://www.google.com/maps?q=Amani,Zanzibar,Tanzania&z=13&output=embed" width="100%" height="100%" style={{ border: 0 }} loading="lazy" allowFullScreen />
+        <div className="absolute bottom-6 left-5 max-w-xs rounded-2xl bg-[#173B31]/95 p-5 text-white shadow-2xl backdrop-blur md:bottom-10 md:left-[8%]">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-[#FFD16A]">Come say hello</p>
+          <h2 className="mt-2 font-serif text-2xl font-bold">Amani, Zanzibar, Tanzania</h2>
+          <p className="mt-1 text-sm text-white/75">Zanzibar, Tanzania</p>
+          <a href="https://maps.google.com/?q=Amani+Zanzibar+Tanzania" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#FFD16A] hover:text-white">Get directions <ArrowRight size={15} /></a>
+        </div>
+      </section>
+    </main>
   );
 };
 

@@ -103,7 +103,7 @@ export const formatBookingReceiptMessage = (receipt, language = 'en') => {
       '',
       'Cordiali saluti,',
       receipt.customer.fullName,
-      'info@suleshtours.co.tz · +255 789 922 539'
+      'info@suleshtours.com · 0655125014'
     ].join('\n');
   }
   if (language === 'de') {
@@ -150,7 +150,7 @@ export const formatBookingReceiptMessage = (receipt, language = 'en') => {
       '',
       'Freundliche Grüße',
       receipt.customer.fullName,
-      'info@suleshtours.co.tz · +255 789 922 539'
+      'info@suleshtours.com · 0655125014'
     ].join('\n');
   }
 
@@ -198,7 +198,7 @@ export const formatBookingReceiptMessage = (receipt, language = 'en') => {
       '',
       'Cordialement,',
       receipt.customer.fullName,
-      'info@suleshtours.co.tz · +255 789 922 539'
+      'info@suleshtours.com · 0655125014'
     ].join('\n');
   }
 
@@ -246,7 +246,7 @@ export const formatBookingReceiptMessage = (receipt, language = 'en') => {
       '',
       'С уважением,',
       receipt.customer.fullName,
-      'info@suleshtours.co.tz · +255 789 922 539'
+      'info@suleshtours.com · 0655125014'
     ];
     return rows.join('\n');
   }
@@ -288,7 +288,7 @@ export const formatBookingReceiptMessage = (receipt, language = 'en') => {
     '',
     'Kind regards,',
     receipt.customer.fullName,
-    'info@suleshtours.co.tz · +255 789 922 539'
+    'info@suleshtours.com · 0655125014'
   ];
   return rows.join('\n');
 };

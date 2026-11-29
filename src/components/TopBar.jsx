@@ -21,7 +21,7 @@ const TopBar = () => {
       <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
         {/* Simu */}
         <a
-          href="tel:+255789922539"
+          href="tel:+255655125014"
           style={{
             color: '#ffffff',
             textDecoration: 'none',
@@ -34,12 +34,12 @@ const TopBar = () => {
           onMouseLeave={(e) => (e.currentTarget.style.color = '#ffffff')}
         >
           <span style={{ fontSize: '14px' }}>📞</span>
-          <span>+255 789 922 539</span>
+          <span>0655125014</span>
         </a>
 
         {/* Barua Pepe */}
         <a
-          href="mailto:info@suleshtours.co.tz"
+          href="mailto:info@suleshtours.com"
           style={{
             color: '#ffffff',
             textDecoration: 'none',
@@ -52,7 +52,7 @@ const TopBar = () => {
           onMouseLeave={(e) => (e.currentTarget.style.color = '#ffffff')}
         >
           <span style={{ fontSize: '14px' }}>✉️</span>
-          <span>info@suleshtours.co.tz</span>
+          <span>info@suleshtours.com</span>
         </a>
       </div>
 
@@ -66,7 +66,7 @@ const TopBar = () => {
         }}
       >
         <span style={{ fontSize: '14px' }}>📍</span>
-        <span>Nungwi Beach, Zanzibar, Tanzania</span>
+        <span>Amani, Zanzibar, Tanzania</span>
       </div>
 
       {/* SEHEMU YA KULIA: Social Media & Support */}

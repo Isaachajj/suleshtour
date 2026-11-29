@@ -1,435 +1,127 @@
-// src/pages/Destination.jsx
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  MapPin, ArrowRight, Search, Compass, TreePalm, Waves, Landmark,
-  Utensils, MessageCircle, ShieldCheck
-} from 'lucide-react';
-import heroImages from '../config/heroImages';
+import { ArrowDown, ArrowRight, Compass, MapPin, Search, Sparkles } from 'lucide-react';
+import zanzibarDestinations from '../config/zanzibarDestinations';
 
-// ==========================================
-// 1. DATA YA DESTINATIONS (12 kwa jumla)
-// ==========================================
-const destinationsData = [
-  { id: 'jozani-forest', name: 'Jozani Forest', subtitle: 'Home to red colobus monkeys', category: 'Nature', image: '/Trip/jozani.webp' },
-  { id: 'kendwa', name: 'Kendwa', subtitle: 'Famous for full moon parties', category: 'Beaches', image: '/Trip/kendwa.jpeg' },
-  { id: 'kizimkazi', name: 'Kizimkazi', subtitle: 'Dolphin watching destination', category: 'Beaches', image: '/Trip/kizimkazi.webp' },
-  { id: 'lake-manyara', name: 'Lake Manyara National Park', subtitle: 'Tree-climbing lions', category: 'Safari', image: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=900&auto=format&fit=crop' },
-  { id: 'mikumi', name: 'Mikumi National Park', subtitle: 'Wildlife and savannah', category: 'Safari', image: 'https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=900&auto=format&fit=crop' },
-  { id: 'mnemba-island', name: 'Mnemba Island', subtitle: 'Private island with amazing marine life', category: 'Islands', image: '/Trip/mnemba.jpeg' },
-  { id: 'mount-kilimanjaro', name: 'Mount Kilimanjaro', subtitle: 'The roof of Africa', category: 'Safari', image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=900&auto=format&fit=crop' },
-  { id: 'ngorongoro-crater', name: 'Ngorongoro Crater', subtitle: 'Crater wildlife paradise', category: 'Safari', image: 'https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=900&auto=format&fit=crop' },
-  { id: 'prison-island', name: 'Prison Island', subtitle: 'Giant Aldabra tortoises', category: 'Islands', image: '/Trip/prisonIland.jpg' },
-  { id: 'stone-town', name: 'Stone Town', subtitle: 'UNESCO World Heritage Site', category: 'Cultural', image: '/Trip/stonetown.jpeg' },
-  { id: 'nungwi-beach', name: 'Nungwi Beach', subtitle: 'Stunning white sands & sunsets', category: 'Beaches', image: '/Trip/kendwa.jpeg' },
-  { id: 'the-rock', name: 'The Rock Restaurant', subtitle: 'Iconic ocean dining experience', category: 'Dining', image: '/Trip/forodhani.jpeg' }
-];
+const categories = ['All Places', 'Ocean', 'Culture', 'Nature', 'Island'];
 
-const Destination = ({ showHero = true }) => {
+const Destinations = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
-
-  const categories = ['All', 'Beaches', 'Cultural', 'Islands', 'Nature', 'Safari', 'Dining'];
-  const categoryIcons = {
-    All: Compass, Beaches: Waves, Cultural: Landmark,
-    Islands: TreePalm, Nature: TreePalm, Safari: Compass, Dining: Utensils
-  };
-
-  const heroSlide = { image: heroImages.beach, title: 'Discover Zanzibar', subtitle: 'Beaches, culture and unforgettable island experiences' };
-
-  const filteredDestinations = destinationsData.filter(dest => {
-    const matchesSearch = dest.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = activeCategory === 'All' || dest.category === activeCategory;
+  const [activeCategory, setActiveCategory] = useState('All Places');
+  const destinations = useMemo(() => zanzibarDestinations.filter((place) => {
+    const matchesSearch = `${place.name} ${place.subtitle}`.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = activeCategory === 'All Places' || place.category === activeCategory;
     return matchesSearch && matchesCategory;
-  });
+  }), [searchTerm, activeCategory]);
 
   useEffect(() => {
-    const elements = document.querySelectorAll('[data-destination-reveal]');
+    const cards = document.querySelectorAll('[data-destination-card]');
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach((card) => card.classList.add('destination-card-visible'));
+      return undefined;
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('destination-visible');
+          entry.target.classList.add('destination-card-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    elements.forEach((element) => observer.observe(element));
+    }, { threshold: 0.1 });
+    cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, [searchTerm, activeCategory]);
+  }, [destinations]);
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FCFBF8', fontFamily: '"Montserrat", sans-serif', paddingBottom: '96px' }}>
+    <main className="min-h-screen bg-[#F7F8F4] pb-20 font-sans">
       <style>{`
-        [data-destination-reveal] { opacity: 0; transform: translateY(30px); }
-        [data-destination-reveal].destination-visible { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1); }
-        .destination-visible[data-delay='1'] { transition-delay: .06s; }
-        .destination-visible[data-delay='2'] { transition-delay: .12s; }
-        .destination-visible[data-delay='3'] { transition-delay: .18s; }
-        .destination-visible[data-delay='4'] { transition-delay: .24s; }
-        .destination-visible[data-delay='5'] { transition-delay: .30s; }
-        .destination-visible[data-delay='6'] { transition-delay: .36s; }
-        @keyframes destinationHeroText { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-        .destination-hero-text { animation: destinationHeroText .85s ease-out both; }
-        @media (max-width: 1100px) {
-          .dest-grid { grid-template-columns: repeat(3, 1fr) !important; }
-        }
-        @media (max-width: 900px) {
-          .dest-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-        @media (max-width: 640px) {
-          .dest-grid { grid-template-columns: 1fr !important; }
-        }
+        @keyframes destinationRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        .destination-card { opacity: 0; transform: translateY(24px); }
+        .destination-card-visible { animation: destinationRise .65s cubic-bezier(.2,.75,.25,1) forwards; }
+        @media (prefers-reduced-motion: reduce) { .destination-card, .destination-card-visible { opacity: 1; transform: none; animation: none; } }
       `}</style>
 
-      {/* ================= 1. HERO (Split-Screen) ================= */}
-      {showHero && (
-        <section style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-          minHeight: '80vh',
-          backgroundColor: '#1B4D3E'
-        }}>
-          <div style={{
-            display: 'flex', flexDirection: 'column', justifyContent: 'center',
-            padding: '80px 6vw', color: '#fff'
-          }} className="destination-hero-text">
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '8px 16px', borderRadius: '999px',
-              border: '1px solid rgba(245,158,11,0.6)',
-              backgroundColor: 'rgba(0,0,0,0.2)', color: '#F59E0B',
-              fontSize: '11px', fontWeight: '700', letterSpacing: '3px',
-              marginBottom: '24px', width: 'fit-content'
-            }}>
-              <Compass size={16} /> EXPLORE TANZANIA
+      <section className="relative isolate min-h-[520px] overflow-hidden bg-[#102B25]">
+        <img src="/images/nakupenda1.jpg" alt="Turquoise water around Zanzibar’s Nakupenda Sandbank" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/65 to-[#102B25]/10" />
+        <div className="mx-auto flex min-h-[520px] max-w-7xl items-center px-6 py-16 md:px-10">
+          <div className="max-w-3xl text-white">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur-md">
+              <Compass size={15} /> Seven island experiences
             </div>
-
-            <h1 style={{
-              fontFamily: '"Playfair Display", serif',
-              fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
-              fontWeight: '700', lineHeight: '1.1', marginBottom: '24px'
-            }}>
-              {heroSlide.title}
-            </h1>
-
-            <p style={{
-              fontSize: '18px', lineHeight: '1.8', color: 'rgba(255,255,255,0.8)',
-              maxWidth: '500px', marginBottom: '32px'
-            }}>
-              {heroSlide.subtitle}
-            </p>
-
-            <Link to="/zanzibar-tours" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              backgroundColor: '#F59E0B', color: '#1B4D3E',
-              padding: '16px 32px', borderRadius: '999px',
-              fontWeight: '700', textDecoration: 'none',
-              boxShadow: '0 10px 25px rgba(245,158,11,0.4)',
-              width: 'fit-content', transition: 'all 0.3s ease'
-            }}>
-              Explore Tours <ArrowRight size={18} />
-            </Link>
-          </div>
-
-          <div style={{ position: 'relative', minHeight: '400px' }}>
-            <img src={heroSlide.image} alt="Zanzibar" style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }} />
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #1B4D3E 0%, transparent 30%)' }} />
-          </div>
-        </section>
-      )}
-
-      {/* ================= 2. STATS BAR ================= */}
-      {showHero && (
-        <div style={{
-          maxWidth: '900px', margin: '-40px auto 48px', padding: '0 24px',
-          position: 'relative', zIndex: 20
-        }} data-destination-reveal>
-          <div style={{
-            display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
-            backgroundColor: '#fff', borderRadius: '20px',
-            boxShadow: '0 20px 50px rgba(27,77,62,0.15)',
-            padding: '24px', border: '1px solid rgba(27,77,62,0.08)'
-          }}>
-            {[['12', 'Handpicked places'], ['6', 'Experience types'], ['2', 'Regions to explore']].map(([value, label], i) => (
-              <div key={label} style={{
-                textAlign: 'center',
-                borderLeft: i > 0 ? '1px solid #f0f0f0' : 'none',
-                padding: '0 12px'
-              }}>
-                <p style={{ fontSize: '28px', fontWeight: '800', color: '#1B4D3E', margin: 0 }}>{value}</p>
-                <p style={{ fontSize: '12px', color: '#888', marginTop: '4px', margin: 0 }}>{label}</p>
-              </div>
-            ))}
+            <h1 className="mb-6 font-serif text-5xl font-bold leading-[1.05] md:text-7xl">Find your place in <span className="text-[#F5B91B]">Zanzibar</span></h1>
+            <p className="max-w-2xl text-base leading-8 text-white/85 md:text-xl">From coral gardens and tropical forest to historic streets and quiet sandbanks, explore the places behind our island tours.</p>
+            <a href="#destination-list" className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#F5B91B] px-7 py-4 font-bold text-[#173B31] shadow-xl transition hover:-translate-y-1 hover:bg-white">
+              Explore destinations <ArrowDown size={18} />
+            </a>
+            <div className="mt-12 flex flex-wrap gap-8 border-t border-white/20 pt-6">
+              <div><strong className="block font-serif text-3xl text-white">07</strong><span className="text-xs uppercase tracking-widest text-white/65">Handpicked places</span></div>
+              <div><strong className="block font-serif text-3xl text-white">01</strong><span className="text-xs uppercase tracking-widest text-white/65">Island to explore</span></div>
+              <div><strong className="block font-serif text-3xl text-white">∞</strong><span className="text-xs uppercase tracking-widest text-white/65">Ways to remember it</span></div>
+            </div>
           </div>
         </div>
-      )}
+        <div className="absolute bottom-0 right-0 hidden h-28 w-1/3 rounded-tl-[100%] bg-[#F5B91B]/15 md:block" />
+      </section>
 
-      {/* ================= 3. PAGE INTRO ================= */}
-      <div style={{ padding: '0 24px 40px', textAlign: 'center' }} data-destination-reveal>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: '700', letterSpacing: '3px', color: '#1B4D3E', marginBottom: '16px' }}>
-          <MapPin size={15} /> MADE FOR EXPLORING
-        </span>
-        <h2 style={{ fontFamily: '"Playfair Display", serif', fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: '700', color: '#1B4D3E', marginBottom: '16px' }}>
-          Our Destinations
-        </h2>
-        <div style={{ width: '80px', height: '4px', backgroundColor: '#F59E0B', margin: '0 auto 16px', borderRadius: '999px' }} />
-        <p style={{ maxWidth: '600px', margin: '0 auto', fontSize: '16px', color: '#666', lineHeight: '1.7' }}>
-          From Zanzibar beaches to Serengeti plains
-        </p>
-      </div>
-
-      {/* ================= 4. FILTERS & SEARCH ================= */}
-      <div style={{ maxWidth: '1320px', margin: '0 auto 40px', padding: '0 24px' }}>
-        <div style={{
-          display: 'flex', flexDirection: 'row', flexWrap: 'wrap',
-          alignItems: 'center', justifyContent: 'space-between', gap: '20px',
-          backgroundColor: '#fff', borderRadius: '20px', padding: '20px',
-          boxShadow: '0 8px 30px rgba(27,77,62,0.06)',
-          border: '1px solid rgba(27,77,62,0.08)'
-        }} data-destination-reveal>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {categories.map((cat) => {
-              const CategoryIcon = categoryIcons[cat];
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '6px',
-                    padding: '10px 16px', borderRadius: '999px',
-                    backgroundColor: isActive ? '#1B4D3E' : '#F3F7F3',
-                    color: isActive ? '#fff' : '#555',
-                    border: 'none', cursor: 'pointer',
-                    fontSize: '13px', fontWeight: '600',
-                    transition: 'all 0.3s ease'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.backgroundColor = 'rgba(27,77,62,0.08)';
-                      e.currentTarget.style.color = '#1B4D3E';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.backgroundColor = '#F3F7F3';
-                      e.currentTarget.style.color = '#555';
-                    }
-                  }}
-                >
-                  <CategoryIcon size={14} />
-                  {cat}
-                </button>
-              );
-            })}
+      <section id="destination-list" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-10 md:py-24">
+        <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <span className="mb-3 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.22em] text-[#A66B00]"><Sparkles size={15} /> The island, your way</span>
+            <h2 className="font-serif text-4xl font-bold text-[#173B31] md:text-5xl">Where would you like to go?</h2>
+            <p className="mt-4 max-w-xl leading-7 text-gray-600">Browse the seven destinations featured in our Zanzibar tours. Open a place to see its story, highlights and matching experience.</p>
           </div>
-          <div style={{ position: 'relative', width: '100%', maxWidth: '300px' }}>
-            <input
-              type="text"
-              placeholder="Search destinations..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              style={{
-                width: '100%', padding: '12px 16px 12px 44px',
-                borderRadius: '999px', border: '1px solid #e5e7eb',
-                backgroundColor: '#F9FAFB', fontSize: '14px', outline: 'none',
-                transition: 'all 0.3s ease'
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.borderColor = '#1B4D3E';
-                e.currentTarget.style.backgroundColor = '#fff';
-                e.currentTarget.style.boxShadow = '0 0 0 4px rgba(27,77,62,0.1)';
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.borderColor = '#e5e7eb';
-                e.currentTarget.style.backgroundColor = '#F9FAFB';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
-            />
-            <Search size={17} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#999' }} />
-          </div>
+          <label className="relative block w-full md:max-w-xs">
+            <span className="sr-only">Search destinations</span>
+            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search places..." className="w-full rounded-full border border-[#173B31]/10 bg-white py-3.5 pl-11 pr-5 text-sm shadow-sm outline-none transition focus:border-[#087443] focus:ring-4 focus:ring-[#087443]/10" />
+          </label>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 8px 0', fontSize: '13px', color: '#888' }}>
-          <span>{filteredDestinations.length} {filteredDestinations.length === 1 ? 'place' : 'places'} to explore</span>
-          {(searchTerm || activeCategory !== 'All') && (
-            <button type="button" onClick={() => { setSearchTerm(''); setActiveCategory('All'); }} style={{ background: 'none', border: 'none', color: '#1B4D3E', fontWeight: '700', cursor: 'pointer' }}>
-              Clear filters
+
+        <div className="mb-8 flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <button key={category} type="button" onClick={() => setActiveCategory(category)} className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${activeCategory === category ? 'bg-[#173B31] text-white shadow-lg' : 'bg-white text-gray-600 hover:bg-[#EAF0EB] hover:text-[#173B31]'}`}>
+              {category}
             </button>
-          )}
+          ))}
+          <span className="ml-auto self-center text-sm text-gray-500">{destinations.length} {destinations.length === 1 ? 'place' : 'places'}</span>
         </div>
-      </div>
 
-      {/* ================= 5. DESTINATIONS GRID (4 Columns kwenye Desktop) ================= */}
-      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 24px' }}>
-        {filteredDestinations.length === 0 ? (
-          <div style={{ borderRadius: '24px', backgroundColor: '#fff', padding: '80px 24px', textAlign: 'center', color: '#666', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }} data-destination-reveal>
-            <Compass size={48} style={{ margin: '0 auto 16px', color: 'rgba(27,77,62,0.3)' }} />
-            <p style={{ fontSize: '18px', fontWeight: '700', marginBottom: '8px' }}>No destinations found.</p>
-            <p style={{ fontSize: '14px' }}>Try adjusting your search or filter.</p>
-          </div>
-        ) : (
-          <div className="dest-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px' }}>
-            {filteredDestinations.map((dest, index) => (
-              <Link
-                to={dest.category === 'Safari' ? '/packages' : '/zanzibar-tours'}
-                key={dest.id}
-                data-destination-reveal
-                data-delay={(index % 6) + 1}
-                style={{
-                  position: 'relative', display: 'block', height: '300px', width: '100%',
-                  overflow: 'hidden', borderRadius: '18px',
-                  boxShadow: '0 8px 25px rgba(27,77,62,0.08)',
-                  textDecoration: 'none', transition: 'all 0.4s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-8px)';
-                  e.currentTarget.style.boxShadow = '0 20px 45px rgba(27,77,62,0.2)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(27,77,62,0.08)';
-                }}
-              >
-                <img
-                  src={dest.image}
-                  alt={dest.name}
-                  loading="lazy"
-                  decoding="async"
-                  style={{
-                    position: 'absolute', inset: 0, width: '100%', height: '100%',
-                    objectFit: 'cover', transition: 'transform 0.7s ease'
-                  }}
-                />
-
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(27,77,62,0.95), rgba(27,77,62,0.2), transparent)' }} />
-
-                <div style={{
-                  position: 'absolute', left: '14px', top: '14px',
-                  borderRadius: '999px', backgroundColor: 'rgba(0,0,0,0.35)',
-                  padding: '5px 10px', fontSize: '9px', fontWeight: '700',
-                  textTransform: 'uppercase', letterSpacing: '1px', color: '#fff',
-                  backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.2)'
-                }}>
-                  {dest.category}
-                </div>
-
-                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', padding: '20px' }}>
-                  <h3 style={{
-                    fontFamily: '"Playfair Display", serif', fontSize: '18px',
-                    fontWeight: '700', color: '#fff', marginBottom: '4px',
-                    lineHeight: '1.2'
-                  }}>
-                    {dest.name}
-                  </h3>
-                  <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.8)', margin: 0 }}>
-                    {dest.subtitle}
-                  </p>
-                </div>
-
-                <div style={{
-                  position: 'absolute', bottom: '20px', right: '20px',
-                  width: '36px', height: '36px', borderRadius: '50%',
-                  backgroundColor: '#F59E0B', display: 'flex',
-                  alignItems: 'center', justifyContent: 'center',
-                  boxShadow: '0 10px 25px rgba(245,158,11,0.4)',
-                  transition: 'all 0.3s ease'
-                }}>
-                  <ArrowRight size={16} color="#1B4D3E" />
+        {destinations.length ? (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {destinations.map((place, index) => (
+              <Link key={place.id} to={`/destination/${place.id}`} data-destination-card style={{ animationDelay: `${(index % 3) * 90}ms` }} className="destination-card group relative isolate min-h-[390px] overflow-hidden rounded-[26px] bg-[#173B31] shadow-[0_14px_40px_rgba(23,59,49,.12)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(23,59,49,.22)] md:min-h-[440px]">
+                <img src={place.image} alt={place.name} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102B25]/95 via-[#102B25]/30 to-transparent" />
+                <span className="absolute left-5 top-5 rounded-full border border-white/25 bg-black/25 px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-white backdrop-blur-md">{place.category}</span>
+                <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-xl backdrop-blur-md" aria-hidden="true">{place.icon}</span>
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
+                  <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#FFD16A]"><MapPin size={14} /> ZANZIBAR, TANZANIA</div>
+                  <h3 className="mb-2 font-serif text-2xl font-bold text-white md:text-3xl">{place.name}</h3>
+                  <p className="max-w-sm text-sm leading-6 text-white/80">{place.subtitle}</p>
+                  <div className="mt-5 flex items-center justify-between border-t border-white/20 pt-4 text-sm font-bold text-white">
+                    <span>Discover this place</span><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5B91B] text-[#173B31] transition group-hover:translate-x-1"><ArrowRight size={17} /></span>
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
-        )}
-      </div>
-
-      {/* ================= 6. CTA SECTION ================= */}
-      {showHero && (
-        <section style={{ maxWidth: '1320px', margin: '80px auto 0', padding: '0 24px' }} data-destination-reveal>
-          <div style={{
-            position: 'relative', overflow: 'hidden', borderRadius: '32px',
-            backgroundColor: '#1B4D3E', padding: '64px 32px',
-            boxShadow: '0 30px 80px rgba(27,77,62,0.25)'
-          }}>
-            <img
-              src="/slider/slider11.jpeg"
-              alt="Zanzibar aerial"
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.25 }}
-            />
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(27,77,62,0.95), rgba(27,77,62,0.7))' }} />
-
-            <div style={{ position: 'relative', zIndex: 2, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '40px', alignItems: 'center' }}>
-              <div>
-                <span style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  borderRadius: '999px', border: '1px solid rgba(245,158,11,0.4)',
-                  backgroundColor: 'rgba(245,158,11,0.1)', padding: '8px 16px',
-                  fontSize: '11px', fontWeight: '700', letterSpacing: '2px', color: '#F59E0B'
-                }}>
-                  <Compass size={15} /> YOUR NEXT JOURNEY
-                </span>
-                <h2 style={{
-                  marginTop: '20px', fontFamily: '"Playfair Display", serif',
-                  fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: '700', color: '#fff', lineHeight: '1.2'
-                }}>
-                  Ready to explore these incredible places?
-                </h2>
-                <p style={{ marginTop: '16px', fontSize: '16px', color: 'rgba(255,255,255,0.8)', lineHeight: '1.7' }}>
-                  Let our local team help you choose the right island tour or plan a Tanzania safari around the places you want to see.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '32px' }}>
-                  <Link to="/zanzibar-tours" style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '8px',
-                    backgroundColor: '#F59E0B', color: '#1B4D3E',
-                    padding: '14px 28px', borderRadius: '999px',
-                    fontWeight: '700', textDecoration: 'none'
-                  }}>
-                    Explore Zanzibar Tours <ArrowRight size={17} />
-                  </Link>
-                  <Link to="/packages" style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '8px',
-                    border: '1px solid rgba(255,255,255,0.5)',
-                    backgroundColor: 'rgba(255,255,255,0.1)',
-                    color: '#fff', padding: '14px 28px',
-                    borderRadius: '999px', fontWeight: '700', textDecoration: 'none'
-                  }}>
-                    View Tanzania Safaris <ArrowRight size={17} />
-                  </Link>
-                </div>
-              </div>
-
-              <div style={{
-                borderRadius: '24px', border: '1px solid rgba(255,255,255,0.2)',
-                backgroundColor: 'rgba(255,255,255,0.1)', padding: '32px',
-                color: '#fff', backdropFilter: 'blur(10px)'
-              }}>
-                <div style={{
-                  width: '56px', height: '56px', borderRadius: '50%',
-                  backgroundColor: '#F59E0B', color: '#1B4D3E',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center'
-                }}>
-                  <ShieldCheck size={26} />
-                </div>
-                <h3 style={{ marginTop: '20px', fontFamily: '"Playfair Display", serif', fontSize: '22px', fontWeight: '700' }}>
-                  Local experts, personal trips
-                </h3>
-                <p style={{ marginTop: '8px', fontSize: '14px', lineHeight: '1.7', color: 'rgba(255,255,255,0.8)' }}>
-                  Get help with your itinerary, transport and the experiences that fit your travel plans.
-                </p>
-                <a href="https://wa.me/255789922539" target="_blank" rel="noreferrer" style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  marginTop: '24px', fontSize: '14px', fontWeight: '700',
-                  color: '#F59E0B', textDecoration: 'none'
-                }}>
-                  <MessageCircle size={17} /> Chat with our team <ArrowRight size={15} />
-                </a>
-              </div>
-            </div>
+        ) : (
+          <div className="rounded-3xl bg-white px-6 py-16 text-center shadow-sm">
+            <Compass size={40} className="mx-auto mb-4 text-[#087443]" />
+            <h3 className="font-serif text-2xl font-bold text-[#173B31]">No places found</h3>
+            <p className="mt-2 text-gray-600">Try a different search or category.</p>
+            <button type="button" onClick={() => { setSearchTerm(''); setActiveCategory('All Places'); }} className="mt-5 font-bold text-[#087443] hover:underline">Clear filters</button>
           </div>
-        </section>
-      )}
+        )}
 
-    </div>
+        <div className="mt-14 flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#173B31] p-7 text-white md:flex-row md:p-10">
+          <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A]">Make it your journey</p><h3 className="mt-2 font-serif text-2xl font-bold md:text-3xl">Ready to explore Zanzibar?</h3></div>
+          <Link to="/zanzibar-tours" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F5B91B] px-6 py-3.5 font-bold text-[#173B31] transition hover:bg-white">See our tours <ArrowRight size={17} /></Link>
+        </div>
+      </section>
+    </main>
   );
 };
 
-export default Destination;
+export default Destinations;

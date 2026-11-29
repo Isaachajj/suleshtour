@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import CardTour from '../components/TourCard';
-import FullDayTrips from '../components/FullDayTrips';
 import Packages from './Packages';
 import WhyUs from '../components/WhyUs';
 import GuestsSay from './GuestsSay';
@@ -85,8 +84,6 @@ const HomePage = () => {
 
       {/* Home page preview; full tour list lives on /zanzibar-tours. */}
       <CardTour showHero={false} showAll={false} />
-
-      <FullDayTrips />
 
       {/* ================= SAFARI PACKAGES SECTION ================= */}
       <Packages showHero={false} showDestinations={false} />
