@@ -49,6 +49,9 @@ const AboutUs = () => {
         .about-delay-2.about-revealed { animation-delay: .24s; }
         .about-delay-3.about-revealed { animation-delay: .36s; }
         .about-float { animation: aboutDrift 7s ease-in-out infinite; }
+        .about-hero-badge { box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+        .about-grid-glow { background-image: radial-gradient(circle at 1px 1px, rgba(23,59,49,.10) 1px, transparent 0); background-size: 24px 24px; }
+        .about-image-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); pointer-events: none; }
         @media (prefers-reduced-motion: reduce) { .about-reveal, .about-revealed, .about-float { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; } }
       `}</style>
 
@@ -57,7 +60,7 @@ const AboutUs = () => {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/65 to-[#102B25]/10" />
         <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
           <div className="max-w-3xl text-white" data-about-reveal>
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur-md"><Sparkles size={15} /> About Sulesh Tours &amp; Safaris</span>
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full about-hero-badge border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur-md"><Sparkles size={15} /> About Sulesh Tours &amp; Safaris</span>
             <h1 className="font-serif text-5xl font-bold leading-[1.04] md:text-7xl">We know this place. <span className="text-[#F5B91B]">Let us share it.</span></h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-white/85 md:text-xl">We are a local team helping visitors discover Zanzibar through island tours, culture, nature and warm personal service.</p>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -68,12 +71,12 @@ const AboutUs = () => {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:items-center">
+      <section className="about-grid-glow mx-auto grid max-w-7xl gap-12 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:items-center">
         <div className="relative min-h-[430px] md:min-h-[520px] lg:col-span-6" data-about-reveal>
-          <div className="absolute left-0 top-0 h-[76%] w-[78%] overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(23,59,49,.2)]">
+          <div className="about-image-card absolute left-0 top-0 h-[76%] w-[78%] overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(23,59,49,.2)]">
             <img src="/images/mnemba1.jpeg" alt="Mnemba Atoll in Zanzibar" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
           </div>
-          <div className="absolute bottom-0 right-0 h-[56%] w-[58%] overflow-hidden rounded-[26px] border-[7px] border-[#F7F8F4] shadow-[0_22px_50px_rgba(23,59,49,.18)]">
+          <div className="about-image-card absolute bottom-0 right-0 h-[56%] w-[58%] overflow-hidden rounded-[26px] border-[7px] border-[#F7F8F4] shadow-[0_22px_50px_rgba(23,59,49,.18)]">
             <img src="/images/town1.jpeg" alt="Historic Stone Town" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
           </div>
           <div className="about-float absolute bottom-[43%] left-[48%] rounded-2xl border border-white/15 bg-[#173B31] px-5 py-4 text-white shadow-2xl md:left-[52%]">
@@ -94,17 +97,17 @@ const AboutUs = () => {
         </div>
       </section>
 
-      <section className="bg-[#173B31] px-6 py-14 text-white md:px-10 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-3">
+      <section className="border-y border-[#173B31]/[.07] bg-white px-6 py-7 md:px-10 md:py-9">
+        <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-3">
           {[
-            { number: '07', title: 'Zanzibar tours', text: 'A handpicked range of island experiences' },
-            { number: '03', title: 'Ways to explore', text: 'Ocean, culture and nature' },
-            { number: '01', title: 'Local team', text: 'Personal help from planning to trip day' }
+            { icon: <MapPin size={20} />, title: 'Local knowledge', text: 'Island insight from a team who calls Zanzibar home' },
+            { icon: <Compass size={20} />, title: 'Made for you', text: 'Experiences shaped around your interests and plans' },
+            { icon: <Heart size={20} />, title: 'Here to help', text: 'Friendly support from your first question to trip day' }
           ].map((item, index) => (
-            <div key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} rounded-2xl border border-white/10 bg-white/[.06] p-6 md:p-8`}>
-              <span className="font-serif text-5xl font-bold text-[#F5B91B]">{item.number}</span>
-              <h3 className="mt-3 text-lg font-bold text-white">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-white/65">{item.text}</p>
+            <div key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} flex items-center gap-4 rounded-2xl bg-[#F7F8F4] px-5 py-5 md:px-6`}>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#173B31] text-[#F5B91B]">{item.icon}</span>
+              <div><h3 className="text-base font-bold text-[#173B31]">{item.title}</h3>
+              <p className="mt-1 text-sm leading-6 text-gray-600">{item.text}</p></div>
             </div>
           ))}
         </div>

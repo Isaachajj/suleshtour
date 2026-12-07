@@ -150,6 +150,90 @@ const toursData = {
     description: 'World-class deep sea fishing for marlin, sailfish, tuna, and more with professional crew and equipment.',
     features: ['Deep sea fishing', 'Professional equipment', 'Target marlin & sailfish', 'Experienced crew'],
     images: ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop','https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=85&w=1200&auto=format&fit=crop']
+  },
+  '16': {
+    id: '16', title: 'Dolphin Watching Tour', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 65, duration: 'Half Day', group: 'Private; minimum 2 people', age: 'All Ages',
+    description: 'Head out by private boat into Zanzibar’s blue waters, where the excitement builds with every dolphin sighting. Enjoy a memorable ocean escape and the chance to observe these graceful animals in their natural environment. Minimum booking: 2 people.',
+    features: ['Dolphin watching', 'Private boat excursion', 'Minimum booking of 2 people'],
+    images: ['/images/dolphins1.jpeg', '/images/dolphin2.jpeg', '/images/dolphin3.jpeg']
+  },
+  '17': {
+    id: '17', title: 'Tumbatu Island Snorkeling', location: 'Tumbatu Island, Zanzibar', rating: 4.8, reviews: 0,
+    price: 65, duration: 'Half Day', group: 'Private; minimum 2 people', age: 'All Ages',
+    description: 'Sail to Tumbatu Island for a private snorkeling adventure in clear Indian Ocean waters. Slip beneath the surface to discover the island’s colorful reef scenery. Minimum booking: 2 people.',
+    features: ['Snorkeling around Tumbatu Island', 'Private boat excursion', 'Minimum booking of 2 people'],
+    images: ['/images/tumbatu-snorkeling1.jpeg', '/images/tumbatu-snorkeling2.jpeg', '/images/tumbatu-snorkeling3.jpeg']
+  },
+  '18': {
+    id: '18', title: 'Sea Turtles Aquarium', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 45, duration: '2–3 Hours', group: 'Minimum 2 people', age: 'All Ages',
+    description: 'Spend time with the gentle sea turtles at Zanzibar’s aquarium and learn about the island’s efforts to protect marine life. A lovely, easy-paced stop for families and ocean lovers. Minimum booking: 2 people.',
+    features: ['Sea turtle experience', 'Conservation learning', 'Minimum booking of 2 people'],
+    images: ['/images/sea-turtles-aquarium1.jpeg', '/images/sea-turtles-aquarium2.jpeg', '/images/sea-turtles-aquarium3.jpeg']
+  },
+  '19': {
+    id: '19', title: 'Maalum Cave', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 95, duration: '2–3 Hours', group: 'Minimum 2 people', age: 'All Ages',
+    description: 'Step into Maalum Cave in Paje and swim in its naturally formed pool beneath the open sky. Cool water, sculpted rock and a peaceful setting make this a refreshing pause from the beach. Minimum booking: 2 people.',
+    features: ['Natural cave pool', 'Cave experience', 'Minimum booking of 2 people'],
+    images: ['/images/maalum-cave1.jpeg', '/images/maalum-cave2.jpg', '/images/maalum-cave3.jpeg']
+  },
+  '21': {
+    id: '21', title: 'Kae Funk Experience', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 75, duration: 'Half Day', group: 'Private; minimum 2 people', age: 'All Ages',
+    description: 'Spend an afternoon at Michamvi’s Kae Funk, where the shoreline opens to wide Indian Ocean views and a laid-back beach atmosphere. Stay on for the sunset and see the coast take on its golden evening colors. Minimum booking: 2 people.',
+    features: ['Kae Funk experience', 'Private excursion', 'Minimum booking of 2 people'],
+    images: ['/images/kae-funk.1.jpeg', '/images/kae-funk.2.jpeg', '/images/kae-funk.3.jpeg']
+  },
+  '22': {
+    id: '22', title: 'Blue Lagoon Snorkeling', location: 'Blue Lagoon, Zanzibar', rating: 4.8, reviews: 0,
+    price: 75, duration: 'Half Day', group: 'Private; minimum 2 people', age: 'All Ages',
+    description: 'Explore the Blue Lagoon near Michamvi, a beautiful corner of Zanzibar’s southeast coast. Enjoy a private boat outing and snorkel through clear water above the reef, with tropical fish all around. Minimum booking: 2 people.',
+    features: ['Blue Lagoon snorkeling', 'Private excursion', 'Minimum booking of 2 people'],
+    images: ['/images/blue-lagoon1.jpeg', '/images/blue-lagoon2.jpeg', '/images/blue-lagoon3.webp']
+  },
+  '23': {
+    id: '23', title: 'Fukuchani Cave', location: 'Fukuchani, Zanzibar', rating: 4.8, reviews: 0,
+    price: 60, duration: '2–3 Hours', group: 'Private; minimum 2 people', age: 'All Ages',
+    description: 'Discover the quieter northern coast at Fukuchani, where a visit to the cave offers a change of pace from Zanzibar’s beaches. Take in the coastal surroundings and enjoy a private outing at your own pace. Minimum booking: 2 people.',
+    features: ['Cave exploration', 'Coastal scenery', 'Minimum booking of 2 people'],
+    images: ['/images/fukuchani-cave.1.jpeg', '/images/fukuchani-cave.2.jpg', '/images/fukuchani-cave.3.jpeg']
+  },
+  '24': {
+    id: '24', title: 'Jet Ski Ride', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 55, priceUnit: 'jet ski', duration: '15 Minutes', group: 'Price per jet ski', age: 'As arranged',
+    description: 'Feel the rush as you skim across Zanzibar’s turquoise sea on a 15-minute jet ski ride. Take in the coastline from the water and add a burst of speed to your beach day. Price is per jet ski.',
+    features: ['15-minute ride', 'Price per jet ski', 'Ocean adventure'],
+    images: ['/images/jet-ski1.jpeg', '/images/jet-ski2.jpg', '/images/jet-ski3.jpeg']
+  },
+  '25': {
+    id: '25', title: 'Glass Kayak Experience', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 85, duration: 'Flexible', group: 'Private & Group', age: 'All Ages',
+    description: 'Paddle across Zanzibar’s clear coastal water in a glass kayak and watch the shifting blue hues beneath you. It is a calm, photo-friendly way to enjoy the island from the sea.',
+    features: ['Glass-bottom kayak', 'Ocean views', 'Coastal experience'],
+    images: ['/images/glass-kayak1.jpeg', '/images/glass-kayak2.jpeg', '/images/glass-kayak3.avif']
+  },
+  '26': {
+    id: '26', title: 'Quad Biking', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 135, priceUnit: 'quad', duration: 'Half Day', group: 'Price per quad', age: 'As arranged',
+    description: 'Trade the beach for an off-road ride and explore Zanzibar’s inland scenery by quad. Enjoy the freedom of the open track and a lively way to see more of the island. Price is per quad.',
+    features: ['Off-road adventure', 'Scenic routes', 'Price per quad'],
+    images: ['/images/quad-biking.1.jpeg', '/images/quad-biking.2.jpeg', '/images/quad-biking.3.jpeg']
+  },
+  '27': {
+    id: '27', title: 'Day Trips Safari', location: 'Tanzania', rating: 4.8, reviews: 0,
+    price: 415, duration: 'Full Day', group: 'Private & Group', age: 'All Ages',
+    description: 'Swap island scenery for a full day among Tanzania’s remarkable wildlife landscapes. Watch for elephants, giraffes and other animals in their natural habitat, with each game drive bringing a new view. Price is per person.',
+    features: ['Safari experience', 'Wildlife viewing', 'Full-day trip'],
+    images: ['/images/day-trips-safari1.jpeg', '/images/day-trips-safari.2.jpeg', '/images/day-trips-safari3.jpeg']
+  },
+  '28': {
+    id: '28', title: 'Airport or Ferry to Hotel Transfer', location: 'Zanzibar, Tanzania', rating: 4.8, reviews: 0,
+    price: 65, priceUnit: 'transfer', duration: 'Varies', group: 'Private transfer', age: 'All Ages',
+    description: 'Start your Zanzibar stay smoothly with a private pickup from the airport or ferry terminal and a direct ride to your hotel. Price is per transfer.',
+    features: ['Airport or ferry pickup', 'Private transfer', 'Hotel drop-off'],
+    images: ['/images/airport-transfer.1.jpeg', '/images/airport-transfer2.avif', '/images/airport-transfer.3.jpeg']
   }
 };
 
@@ -169,13 +253,14 @@ const relatedTourIdsByTour = {
 const TourDetails = () => {
   const { language } = useLanguage();
   const id = window.location.pathname.match(/\/tour\/([^/]+)/)?.[1] || '1';
-  const availableTourIds = ['1', '2', '4', '7', '8', '10', '12'];
+  const availableTourIds = ['1', '2', '4', '7', '8', '10', '12', '16', '17', '18', '19', '21', '22', '23', '24', '25', '26', '27', '28'];
   const tour = availableTourIds.includes(id) ? toursData[id] : null;
+  const requiresTwoGuests = ['16', '17', '18', '19', '21', '22', '23'].includes(id);
   const [currentImage, setCurrentImage] = useState(0);
   
   const [formData, setFormData] = useState({
     date: '',
-    guests: '1 Person',
+    guests: requiresTwoGuests ? '2 People' : '1 Person',
     fullName: '',
     email: '',
     phone: '',
@@ -204,7 +289,7 @@ const TourDetails = () => {
   };
 
   const guestCount = formData.guests === '5+ People' ? null : Number.parseInt(formData.guests, 10);
-  const estimatedTotal = guestCount ? tour.price * guestCount : null;
+  const estimatedTotal = guestCount ? (tour.priceUnit ? tour.price : tour.price * guestCount) : null;
   const receiptData = {
     reference: bookingReference,
     bookingDate: new Intl.DateTimeFormat(language === 'ru' ? 'ru-RU' : language === 'fr' ? 'fr-FR' : language === 'de' ? 'de-DE' : language === 'it' ? 'it-IT' : 'en-GB', { dateStyle: 'medium' }).format(new Date()),
@@ -426,7 +511,7 @@ const TourDetails = () => {
                 </div>
                 <div className="text-right">
                   <span className="text-3xl font-bold text-[#087443]">${tour.price}.00</span>
-                  <span className="text-xs text-gray-500 font-medium"> / person</span>
+                  <span className="text-xs text-gray-500 font-medium"> / {tour.priceUnit || 'person'}</span>
                   <p className="mt-1 text-sm font-bold text-[#10243A]" aria-live="polite">
                     {estimatedTotal !== null ? `Total for ${guestCount}: $${estimatedTotal}.00` : 'Total for 5+ guests: To be confirmed'}
                   </p>
@@ -474,7 +559,7 @@ const TourDetails = () => {
                         onChange={handleChange}
                         className="w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#087443] appearance-none"
                       >
-                        <option value="1 Person">1 Person</option>
+                        {!requiresTwoGuests && <option value="1 Person">1 Person</option>}
                         <option value="2 People">2 People</option>
                         <option value="3 People">3 People</option>
                         <option value="4 People">4 People</option>
