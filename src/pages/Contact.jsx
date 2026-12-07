@@ -64,7 +64,7 @@ const ContactUs = () => {
       `}</style>
 
       <section className="relative isolate min-h-[540px] overflow-hidden bg-[#12382E] md:min-h-[600px]">
-        <img src="/images/nakupenda1.jpg" alt="Clear blue water at Nakupenda Sandbank" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src="/slider/conact.jpeg" alt="Contact Sulesh Tours and Safaris" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/75 to-[#102B25]/20" />
         <div className="contact-hero-glow pointer-events-none absolute -right-20 top-12 -z-10 h-80 w-80 rounded-full bg-[#F5B91B]/20 blur-3xl" />
         <div className="mx-auto grid min-h-[540px] max-w-7xl items-center gap-12 px-6 py-16 md:min-h-[600px] md:grid-cols-12 md:px-10">

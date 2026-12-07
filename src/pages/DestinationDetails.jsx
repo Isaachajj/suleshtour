@@ -18,9 +18,9 @@ const DestinationDetails = () => {
   return (
     <main className="bg-[#F7F8F4] pb-20">
       <section className="group relative isolate flex min-h-[520px] items-end overflow-hidden bg-[#102B25]">
-        <img src={place.image} alt={place.name} className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-[1200ms] group-hover:scale-[1.03]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102B25] via-[#102B25]/45 to-[#102B25]/10" />
-        <div className="mx-auto w-full max-w-7xl px-6 pb-12 pt-24 md:px-10 md:pb-20">
+        <img src={place.image} alt={place.name} className="absolute inset-0 z-0 h-full w-full object-cover transition duration-[1200ms] group-hover:scale-[1.03]" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#102B25] via-[#102B25]/45 to-[#102B25]/10" />
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-6 pb-12 pt-24 md:px-10 md:pb-20">
           <Link to="/destinations" className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/20 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-[#173B31]">
             <ArrowLeft size={16} /> All destinations
           </Link>
@@ -34,7 +34,7 @@ const DestinationDetails = () => {
             <a href="#place-story" className="mt-8 inline-flex items-center gap-2 font-bold text-white transition hover:text-[#FFD16A]">Explore this destination <ArrowRight size={18} /></a>
           </div>
         </div>
-        <span className="absolute right-8 top-24 hidden rounded-full border border-white/30 bg-white/10 px-5 py-3 text-3xl backdrop-blur-md md:block" aria-hidden="true">{place.icon}</span>
+        <span className="absolute right-8 top-24 z-20 hidden rounded-full border border-white/30 bg-white/10 px-5 py-3 text-3xl backdrop-blur-md md:block" aria-hidden="true">{place.icon}</span>
       </section>
 
       <section id="place-story" className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:items-center">

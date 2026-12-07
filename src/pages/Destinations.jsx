@@ -42,9 +42,9 @@ const Destinations = () => {
       `}</style>
 
       <section className="relative isolate min-h-[520px] overflow-hidden bg-[#102B25]">
-        <img src="/images/nakupenda1.jpg" alt="Turquoise water around Zanzibar’s Nakupenda Sandbank" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/65 to-[#102B25]/10" />
-        <div className="mx-auto flex min-h-[520px] max-w-7xl items-center px-6 py-16 md:px-10">
+        <img src="/images/mnemba1.jpeg" alt="Mnemba Atoll in Zanzibar" className="absolute inset-0 z-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#102B25]/75 via-[#102B25]/50 to-[#102B25]/10" />
+        <div className="relative z-20 mx-auto flex min-h-[520px] max-w-7xl items-center px-6 py-16 md:px-10">
           <div className="max-w-3xl text-white">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.2em] text-[#FFD16A] backdrop-blur-md">
               <Compass size={15} /> Seven island experiences
@@ -61,7 +61,7 @@ const Destinations = () => {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 right-0 hidden h-28 w-1/3 rounded-tl-[100%] bg-[#F5B91B]/15 md:block" />
+        <div className="absolute bottom-0 right-0 z-20 hidden h-28 w-1/3 rounded-tl-[100%] bg-[#F5B91B]/15 md:block" />
       </section>
 
       <section id="destination-list" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-10 md:py-24">

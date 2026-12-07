@@ -6,9 +6,11 @@ const heroImages = {
 }
 
 export const homeHeroSlides = [
-  { image: heroImages.beach, kicker: 'Welcome to', title: 'Zanzibar', subtitle: 'Discover Tanzania and Zanzibar with experiences planned by local experts.' },
-  { image: heroImages.safari, kicker: 'Explore', title: 'The Wild', subtitle: 'Meet the landscapes and wildlife of Tanzania on a memorable safari.' },
-  { image: heroImages.zanzibarTour, kicker: 'Escape to', title: 'Paradise', subtitle: 'Find clear waters, rich culture and unforgettable island adventures.' },
+  { image: '/slider/hero1.png', kicker: 'Welcome to', title: 'Zanzibar', subtitle: 'Discover Tanzania and Zanzibar with experiences planned by local experts.' },
+  { image: '/slider/hero2.webp', kicker: 'Explore', title: 'The Wild', subtitle: 'Meet the landscapes and wildlife of Tanzania on a memorable safari.' },
+  { image: '/slider/hero3.webp', kicker: 'Escape to', title: 'Paradise', subtitle: 'Find clear waters, rich culture and unforgettable island adventures.' },
+  { image: '/slider/hero4.webp', kicker: 'Discover', title: 'Tanzania', subtitle: 'Find clear waters, rich culture and unforgettable island adventures.' },
+  { image: '/slider/hero5.webp', kicker: 'Your next journey', title: 'Starts here', subtitle: 'Explore Tanzania and Zanzibar with local experts.' },
 ]
 
 export default heroImages

@@ -56,7 +56,7 @@ const AboutUs = () => {
       `}</style>
 
       <section className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-[#102B25] md:min-h-[560px]">
-        <img src="/images/nakupenda1.jpg" alt="The turquoise waters and sandbank of Zanzibar" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src="/slider/about.jpeg" alt="About Sulesh Tours and Safaris" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102B25]/95 via-[#102B25]/65 to-[#102B25]/10" />
         <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
           <div className="max-w-3xl text-white" data-about-reveal>
