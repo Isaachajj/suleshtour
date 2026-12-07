@@ -138,9 +138,6 @@ const BookingReceipt = ({ open, receipt, onClose, onWhatsApp, onEmail }) => {
             Thank you for choosing Sulesh Tours &amp; Safaris. We will contact you shortly to confirm your request.<br />
             <a style={{ fontWeight: '600', color: '#1B4D3E' }} href="mailto:info@suleshtours.com">info@suleshtours.com</a> · 0655125014
           </p>
-          <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: '10px', lineHeight: '1.5', color: '#888' }}>
-            On supported phones, choose WhatsApp or email from the share menu to send the receipt image. Otherwise, the image downloads and the formatted message opens for you to attach it.
-          </p>
         </div>
 
         {/* Footer */}
@@ -166,7 +163,7 @@ const BookingReceipt = ({ open, receipt, onClose, onWhatsApp, onEmail }) => {
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#1eb954'; }}
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#25D366'; }}
             >
-              <MessageCircle size={17} /> WhatsApp Receipt
+              <MessageCircle size={17} /> WhatsApp
             </button>
             <button type="button" onClick={onEmail} style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
@@ -177,7 +174,7 @@ const BookingReceipt = ({ open, receipt, onClose, onWhatsApp, onEmail }) => {
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#F59E0B'; e.currentTarget.style.color = '#1B4D3E'; }}
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1B4D3E'; e.currentTarget.style.color = '#fff'; }}
             >
-              <Mail size={17} /> Email Receipt
+              <Mail size={17} /> Email Draft
             </button>
           </div>
         </footer>

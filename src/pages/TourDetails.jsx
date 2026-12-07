@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BookingReceipt from './BookingReceipt';
 import { createBookingReference, formatBookingReceiptMessage } from './bookingReceiptUtils';
-import { createBookingReceiptImage } from './bookingReceiptImage.js';
 import TravelDateInput from './TravelDateInput';
 import { useLanguage } from '../i18n/useLanguage.js';
 import { translatePhrase } from '../i18n/translatePhrase.js';
@@ -319,67 +318,15 @@ const TourDetails = () => {
   };
 
   const handleBookWhatsApp = () => {
-    const receiptMessage = formatBookingReceiptMessage(receiptData, language);
-    const file = createBookingReceiptImage(receiptData, language);
-    const downloadReceipt = () => {
-      const url = URL.createObjectURL(file);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = file.name;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
-    const openTextReceipt = () => {
-      const message = encodeURIComponent(receiptMessage);
-      downloadReceipt();
-      window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
-    };
-
-    if (navigator.share && navigator.canShare?.({ files: [file] })) {
-      navigator.share({
-        files: [file],
-        title: `Booking receipt ${bookingReference}`,
-        text: `Booking request ${bookingReference} · Pending confirmation. Send to Sulesh Tours & Safaris at +255655125014.`
-      }).catch((error) => {
-        if (error.name !== 'AbortError') openTextReceipt();
-      });
-      return;
-    }
-
-    openTextReceipt();
+    const message = encodeURIComponent(formatBookingReceiptMessage(receiptData, language));
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleEmailQuote = () => {
     const subjectLabel = language === 'ru' ? 'Запрос на бронирование' : language === 'fr' ? 'Demande de réservation' : language === 'de' ? 'Buchungsanfrage' : language === 'it' ? 'Richiesta di prenotazione' : 'Booking Request';
     const subject = encodeURIComponent(`${subjectLabel} ${bookingReference} – ${language === 'en' ? tour.title : translatePhrase(tour.title, language)}`);
-    const receiptMessage = formatBookingReceiptMessage(receiptData, language);
-    const file = createBookingReceiptImage(receiptData, language);
-    const downloadReceipt = () => {
-      const url = URL.createObjectURL(file);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = file.name;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
-    const openTextEmail = () => {
-      const body = encodeURIComponent(receiptMessage);
-      downloadReceipt();
-      window.location.href = `mailto:info@suleshtours.com?subject=${subject}&body=${body}`;
-    };
-
-    if (navigator.share && navigator.canShare?.({ files: [file] })) {
-      navigator.share({
-        files: [file],
-        title: `${subjectLabel} ${bookingReference}`,
-        text: `Booking request ${bookingReference} · Pending confirmation. Email to info@suleshtours.com.`
-      }).catch((error) => {
-        if (error.name !== 'AbortError') openTextEmail();
-      });
-      return;
-    }
-
-    openTextEmail();
+    const body = encodeURIComponent(formatBookingReceiptMessage(receiptData, language));
+    window.location.href = `mailto:info@suleshtours.com?subject=${subject}&body=${body}`;
   };
 
   return (
