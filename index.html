@@ -8,9 +8,49 @@
     <meta name="theme-color" content="#1B4D3E" />
     <meta name="description" content="Explore Zanzibar tours and Tanzania safaris with Sulesh Tours & Safaris." />
     <title>Sulesh Tours & Safaris</title>
+    <style>
+      #mobile-page-loader {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        opacity: 1;
+        transition: opacity 220ms ease;
+      }
+      #mobile-page-loader .loader-spinner {
+        width: 46px;
+        height: 46px;
+        border: 4px solid #dce9e2;
+        border-top-color: #1b4d3e;
+        border-radius: 50%;
+        animation: mobile-loader-spin 750ms linear infinite;
+      }
+      #mobile-page-loader.is-hidden { opacity: 0; pointer-events: none; }
+      @keyframes mobile-loader-spin { to { transform: rotate(360deg); } }
+      @media (max-width: 760px) {
+        #mobile-page-loader { display: flex; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #mobile-page-loader .loader-spinner { animation-duration: 1.8s; }
+      }
+    </style>
   </head>
   <body>
+    <div id="mobile-page-loader" role="status" aria-label="Inapakia tovuti">
+      <span class="loader-spinner" aria-hidden="true"></span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.addEventListener('load', function () {
+        var loader = document.getElementById('mobile-page-loader');
+        if (!loader) return;
+        loader.classList.add('is-hidden');
+        window.setTimeout(function () { loader.remove(); }, 240);
+      });
+    </script>
   </body>
 </html>
