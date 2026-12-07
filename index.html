@@ -45,11 +45,16 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script>
+      var mobileLoaderStartedAt = Date.now();
       window.addEventListener('load', function () {
         var loader = document.getElementById('mobile-page-loader');
         if (!loader) return;
-        loader.classList.add('is-hidden');
-        window.setTimeout(function () { loader.remove(); }, 240);
+        var minimumVisibleTime = 2500;
+        var remainingTime = Math.max(0, minimumVisibleTime - (Date.now() - mobileLoaderStartedAt));
+        window.setTimeout(function () {
+          loader.classList.add('is-hidden');
+          window.setTimeout(function () { loader.remove(); }, 240);
+        }, remainingTime);
       });
     </script>
   </body>
