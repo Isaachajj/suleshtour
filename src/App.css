@@ -76,11 +76,17 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 760px) {
-  /* Keep the contact bar readable on small screens. */
-  nav { padding: 10px 16px !important; }
-  nav > div:last-child { gap: 10px !important; flex-wrap: wrap; justify-content: flex-end; }
-  nav > div:last-child > a { font-size: 12px !important; }
-  nav img { height: 44px !important; }
+  /* Keep the mobile brand on the left and controls on the right. */
+  nav { padding: 8px 16px !important; }
+  nav > .desktop-navbar-container {
+    justify-content: space-between !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  nav > .desktop-navbar-container > a > img { width: 56px !important; height: 56px !important; }
+  nav > .desktop-navbar-container > div:last-of-type { gap: 8px !important; }
   body > #root > div:first-child { justify-content: center !important; padding: 8px 12px !important; }
 }
 
@@ -102,4 +108,15 @@ a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 520px) {
   nav > div:last-child > a:nth-child(n+3) { display: none; }
+}
+
+@media (max-width: 360px) {
+  nav { padding-right: 12px !important; padding-left: 12px !important; }
+  nav > .desktop-navbar-container > a > img { width: 48px !important; height: 48px !important; }
+  nav > .desktop-navbar-container > a > div { margin-left: 6px !important; }
+  nav > .desktop-navbar-container > a > div > span:first-child { font-size: 13px !important; }
+  nav > .desktop-navbar-container > a > div > span:last-child { font-size: 10px !important; }
+  nav > .desktop-navbar-container > div:last-of-type { gap: 6px !important; }
+  nav > .desktop-navbar-container > div:last-of-type > div { padding-right: 6px !important; padding-left: 6px !important; }
+  nav > .desktop-navbar-container > div:last-of-type > button { width: 40px !important; height: 40px !important; }
 }

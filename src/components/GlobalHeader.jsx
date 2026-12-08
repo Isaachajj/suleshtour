@@ -148,14 +148,14 @@ const GlobalHeader = () => {
               width="70"
               height="70"
               fetchPriority="high"
-              className={`w-[52px] rounded-full object-contain transition-[height,width] duration-300 sm:w-[70px] lg:w-[54px] xl:w-[70px] ${isScrolled ? 'h-[48px] sm:h-[60px] lg:h-[48px] xl:h-[60px]' : 'h-[52px] sm:h-[70px] lg:h-[54px] xl:h-[70px]'}`}
+              className={`w-[56px] rounded-full object-contain transition-[height,width] duration-300 sm:w-[70px] lg:w-[54px] xl:w-[70px] ${isScrolled ? 'h-[52px] sm:h-[60px] lg:h-[48px] xl:h-[60px]' : 'h-[56px] sm:h-[70px] lg:h-[54px] xl:h-[70px]'}`}
             />
 
             <div className="desktop-navbar-brand-copy ml-2 flex min-w-0 flex-col justify-center sm:ml-3 sm:border-l-2 sm:border-gray-200 sm:pl-4">
-              <span className="whitespace-nowrap font-serif text-[13px] font-bold leading-tight text-[#1B4D3E] sm:text-[18px] md:text-[20px]">
+              <span className="whitespace-nowrap font-serif text-[14px] font-bold leading-tight text-[#1B4D3E] sm:text-[18px] md:text-[20px]">
                 Sulesh Tours
               </span>
-              <span className="whitespace-nowrap font-serif text-[10px] font-semibold italic text-[#F59E0B] sm:text-[14px] md:text-[15px]">
+              <span className="whitespace-nowrap font-serif text-[11px] font-semibold italic text-[#F59E0B] sm:text-[14px] md:text-[15px]">
                 Tours &amp; Safaris
               </span>
             </div>
@@ -215,13 +215,13 @@ const GlobalHeader = () => {
 
           {/* ================= MOBILE ACTIONS ================= */}
           <div className="flex shrink-0 items-center gap-2 lg:hidden">
-            <div className="flex h-10 items-center gap-1 rounded-full border border-gray-200 bg-white px-2 text-[#1B4D3E] shadow-sm">
+            <div className="flex h-11 items-center gap-1 rounded-full border border-gray-200 bg-white px-2 text-[#1B4D3E] shadow-sm">
               <Globe size={16} className="shrink-0" />
               <select
                 value={language}
                 onChange={(event) => setLanguage(event.target.value)}
                 aria-label="Choose language"
-                className="h-9 max-w-[62px] cursor-pointer border-0 bg-transparent text-[12px] font-bold uppercase outline-none [&>option]:text-gray-900"
+                className="h-10 max-w-[62px] cursor-pointer border-0 bg-transparent text-[12px] font-bold uppercase outline-none [&>option]:text-gray-900"
               >
                 <option value="en">EN</option>
                 <option value="ru">RU</option>
@@ -237,7 +237,7 @@ const GlobalHeader = () => {
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gray-200 text-[#1B4D3E] lg:hidden"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-[#1B4D3E] lg:hidden"
             >
               {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
