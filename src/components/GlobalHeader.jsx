@@ -76,14 +76,7 @@ const GlobalHeader = () => {
           <div className="flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 md:w-auto md:flex-nowrap md:gap-x-3 lg:gap-x-2 xl:gap-x-3">
             <span className="hidden h-4 w-px shrink-0 bg-white/30 lg:block" />
             <div className="flex h-4 shrink-0 items-center gap-2 leading-none">
-              <a href="https://www.facebook.com/suleshtours" target="_blank" rel="noreferrer" aria-label="Facebook" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
-                <svg width="16" height="16" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="12" fill="#1877F2" />
-                  <path d="M16.7 12.7h-2.9v7h-3.2v-7H8.7v-3h1.9V7.9c0-2.3 1.1-3.7 4-3.7.7 0 1.7.1 2.1.2v2.8h-1.4c-1 0-1.5.5-1.5 1.5v1h2.9l-.5 3z" fill="#fff" />
-                </svg>
-              </a>
-
-              <a href="https://www.instagram.com/suleshtours" target="_blank" rel="noreferrer" aria-label="Instagram" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
+              <a href="https://www.instagram.com/suleshtours96?cnvx=MXhydW1za2JoemRvNw" target="_blank" rel="noreferrer" aria-label="Instagram" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
                 <svg width="16" height="16" viewBox="0 0 24 24">
                   <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#C13584" />
                   <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" strokeWidth="2" />
@@ -91,14 +84,7 @@ const GlobalHeader = () => {
                 </svg>
               </a>
 
-              <a href="https://www.youtube.com/@suleshtours" target="_blank" rel="noreferrer" aria-label="YouTube" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000" />
-                  <path d="M10 9l5 3-5 3V9z" fill="#fff" />
-                </svg>
-              </a>
-
-              <a href="https://www.tiktok.com/@suleshtours" target="_blank" rel="noreferrer" aria-label="TikTok" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
+              <a href="https://www.tiktok.com/@suleshtours457" target="_blank" rel="noreferrer" aria-label="TikTok" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
                 <svg width="16" height="16" viewBox="0 0 24 24">
                   <path d="M14.2 3c.2 2.1 1.4 3.4 3.5 3.5v3.1c-1.2.1-2.3-.3-3.5-.8v6.1c0 6.2-6.8 8.1-9.5 3.6-1.7-2.8-.7-7.7 6-8v3.2c-.5.1-1.1.2-1.6.4-1.5.5-2.2 1.7-1.9 3.1.5 2.4 5.1 3.1 4.7-2V3h2.3z" fill="#fff" />
                 </svg>

@@ -73,10 +73,16 @@ const TopBar = () => {
       <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
         {/* Social Media Icons (Tumia FontAwesome au SVG kama unayo) */}
         <div style={{ display: 'flex', gap: '12px' }}>
-          {['Facebook', 'Instagram', 'TikTok'].map((platform) => (
+          {[
+            { platform: 'Instagram', href: 'https://www.instagram.com/suleshtours96?cnvx=MXhydW1za2JoemRvNw' },
+            { platform: 'TikTok', href: 'https://www.tiktok.com/@suleshtours457' }
+          ].map(({ platform, href }) => (
             <a
               key={platform}
-              href="#"
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={platform}
               style={{
                 color: '#ffffff',
                 textDecoration: 'none',
@@ -87,7 +93,6 @@ const TopBar = () => {
               onMouseLeave={(e) => (e.currentTarget.style.color = '#ffffff')}
             >
               {/* Badilisha hizi na icons halisi za SVG baadaye */}
-              {platform === 'Facebook' && 'F'}
               {platform === 'Instagram' && 'IG'}
               {platform === 'TikTok' && 'TK'}
             </a>

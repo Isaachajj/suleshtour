@@ -6,10 +6,8 @@ import {
 } from 'lucide-react';
 
 const socialLinks = [
-  { label: 'Facebook', shortLabel: 'f', href: 'https://www.facebook.com/suleshtours' },
-  { label: 'Instagram', shortLabel: 'ig', href: 'https://www.instagram.com/suleshtours' },
-  { label: 'YouTube', shortLabel: '▶', href: 'https://www.youtube.com/@suleshtours' },
-  { label: 'TikTok', shortLabel: '♪', href: 'https://www.tiktok.com/@suleshtours' }
+  { label: 'Instagram', shortLabel: 'ig', href: 'https://www.instagram.com/suleshtours96?cnvx=MXhydW1za2JoemRvNw' },
+  { label: 'TikTok', shortLabel: '♪', href: 'https://www.tiktok.com/@suleshtours457' }
 ];
 
 const quickLinks = [
@@ -304,7 +302,7 @@ const Footer = () => {
 
                 <li className="flex items-center gap-3">
                   <Clock size={16} className="text-[#A7E9C1] shrink-0" />
-                  <span>Mon - Sun: 7:00 AM – 9:00 PM</span>
+                  <span>Open 24 hours, 7 days a week</span>
                 </li>
 
               </ul>
