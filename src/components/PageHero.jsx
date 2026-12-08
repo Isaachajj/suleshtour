@@ -41,7 +41,12 @@ export default function PageHero({ title, subtitle, image, slides }) {
         {hasSlider && <span className="home-hero-kicker">{currentSlide.kicker}</span>}
         <h1>{currentSlide.title}</h1>
         {currentSlide.subtitle && <p>{currentSlide.subtitle}</p>}
-        {hasSlider && <Link className="home-hero-cta" to="/zanzibar-tours">Explore Our Tours</Link>}
+        {hasSlider && (
+          <div className="home-hero-actions">
+            <Link className="home-hero-cta" to="/zanzibar-tours">Explore Our Tours</Link>
+            <Link className="home-hero-book" to="/request-quote">Book Now</Link>
+          </div>
+        )}
       </div>
 
       {hasSlider && <div className="home-hero-dots" aria-label="Choose a slide">

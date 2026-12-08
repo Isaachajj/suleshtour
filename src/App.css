@@ -31,8 +31,11 @@ a { -webkit-tap-highlight-color: transparent; }
 .home-hero-kicker { display: block; margin-bottom: 14px; color: #f5b91b; font-size: clamp(14px, 1.5vw, 19px); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .home-hero h1 { max-width: 1000px; font-size: clamp(64px, 10vw, 120px); line-height: .98; text-shadow: 0 5px 24px rgba(0,0,0,.2); }
 .home-hero p { margin-bottom: 28px; text-shadow: 0 2px 12px rgba(0,0,0,.2); }
+.home-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .home-hero-cta { display: inline-flex; align-items: center; border-radius: 999px; background: #f5b91b; padding: 14px 26px; color: #10243a; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.2); transition: transform .25s ease, background-color .25s ease; }
 .home-hero-cta:hover { transform: translateY(-3px); background: #ffd45c; }
+.home-hero-book { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(255,255,255,.12); padding: 13px 26px; color: #fff; font-weight: 700; text-decoration: none; backdrop-filter: blur(6px); transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+.home-hero-book:hover { transform: translateY(-3px); background: #fff; color: #10243a; }
 .home-hero-dots { position: absolute; z-index: 2; bottom: 28px; left: 50%; display: flex; gap: 10px; transform: translateX(-50%); }
 .home-hero-dot { width: 10px; height: 10px; padding: 0; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(255,255,255,.5); cursor: pointer; transition: width .25s ease, background .25s ease; }
 .home-hero-dot.is-active { width: 30px; background: #f5b91b; border-color: #f5b91b; }
@@ -96,14 +99,15 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 760px) {
-  .home-hero { height: calc(100svh - 72px); min-height: 480px; }
+  .home-hero { height: 78svh; min-height: 520px; max-height: 700px; }
   .home-hero .site-hero-copy { padding-top: 36px; padding-bottom: 72px; }
   .home-hero h1 { font-size: clamp(56px, 16vw, 88px); }
+  .home-hero-cta, .home-hero-book { padding: 12px 18px; font-size: 14px; }
   .home-hero-dots { bottom: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-image, .home-hero-cta, .home-hero-dot { transition: none !important; }
+  .home-hero-image, .home-hero-cta, .home-hero-book, .home-hero-dot { transition: none !important; }
 }
 
 @media (max-width: 520px) {

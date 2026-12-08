@@ -40,7 +40,7 @@ const HomePage = () => {
 
 
       {/* ================= QUICK FEATURES BAR ================= */}
-      <section className="relative z-20 mx-auto w-full max-w-5xl px-6">
+      <section className="relative z-20 mx-auto -mt-16 w-full max-w-5xl px-6 md:mt-0">
         <div className="home-pop-card flex flex-wrap items-center justify-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-[0_10px_40px_rgba(0,0,0,0.1)] md:gap-6">
           <div className="flex items-center gap-3">
             <div className="rounded-full bg-green-50 p-2 text-[#1b5e36]">
