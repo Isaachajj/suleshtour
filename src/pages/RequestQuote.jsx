@@ -2,8 +2,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Send, MessageCircle, Mail, CheckCircle2, ShieldCheck,
-  Clock, Star, ArrowRight, Compass
+  MessageCircle, Mail, CheckCircle2, ShieldCheck,
+  Star, ArrowRight, Compass
 } from 'lucide-react';
 
 const WHATSAPP_NUMBER = '255655125014';

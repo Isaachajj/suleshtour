@@ -184,7 +184,7 @@ const ContactUs = () => {
         </div>
       </section>
 
-      <section className="relative mt-12 h-[840px] overflow-hidden md:h-[920px]">
+      <section className="relative mt-12 h-[680px] overflow-hidden md:h-[760px]">
         <iframe title="Sulesh Tours location in Amani, Zanzibar, Tanzania" src="https://www.google.com/maps?q=Amani,Zanzibar,Tanzania&z=13&output=embed" width="100%" height="100%" style={{ border: 0 }} loading="lazy" allowFullScreen />
         <div className="absolute bottom-6 left-5 max-w-xs rounded-2xl bg-[#173B31]/95 p-5 text-white shadow-2xl backdrop-blur md:bottom-10 md:left-[8%]">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#FFD16A]">Come say hello</p>

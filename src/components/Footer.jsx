@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   Phone, Mail, MapPin, Clock,
-  MessageCircle, Send, ArrowRight,
+  MessageCircle, Send,
   CheckCircle2, Award, TreePalm, Handshake, ShieldCheck
 } from 'lucide-react';
 
@@ -35,70 +35,7 @@ const Footer = () => {
   return (
     <footer className="w-full font-sans overflow-hidden">
 
-      {/* ================= 1. CTA SECTION ================= */}
-
-      <div className="footer-cta relative w-full bg-[#1B4D3E] py-16 overflow-hidden">
-        {/* Badilisha picha hapa kama unayo yako */}
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1519046904884-53103b34b206?q=85&w=2000&auto=format&fit=crop')"
-          }}
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1B4D3E]/95 via-[#1B4D3E]/85 to-[#1B4D3E]/65" />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 text-center">
-
-          <h2
-            className="text-3xl md:text-5xl font-bold text-white mb-4"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            Ready for Your Adventure?
-          </h2>
-
-          <p className="text-gray-200 text-base md:text-lg mb-8 max-w-2xl mx-auto">
-            Let our local experts craft your perfect Zanzibar tour or Tanzania safari.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-
-            <Link
-              to="/zanzibar-tours"
-              className="flex items-center justify-center gap-2 bg-[#0F2E25] text-white font-bold px-8 py-3 rounded-full hover:bg-[#123328] transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto shadow-lg"
-            >
-              Zanzibar Tours <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              to="/safaris"
-              className="flex items-center justify-center gap-2 bg-[#F59E0B] text-[#1B4D3E] font-bold px-8 py-3 rounded-full hover:bg-[#D97706] transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto shadow-lg"
-            >
-              Tanzania Safaris <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              to="/request-quote"
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/60 bg-white/10 px-8 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#1B4D3E] sm:w-auto"
-            >
-              Request a Quote <ArrowRight size={18} />
-            </Link>
-
-            <a
-              href="https://wa.me/255655125014"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold px-8 py-3 rounded-full hover:bg-green-600 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto shadow-lg"
-            >
-              <MessageCircle size={18} /> WhatsApp Us
-            </a>
-
-          </div>
-        </div>
-      </div>
-
-
-      {/* ================= 2. MAIN FOOTER CONTENT ================= */}
+      {/* ================= MAIN FOOTER CONTENT ================= */}
 
       <div
         className="footer-main relative w-full overflow-hidden border-t-4 border-[#F59E0B] bg-cover bg-center pt-16 pb-12 text-white"

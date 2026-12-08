@@ -53,7 +53,7 @@ export default function App() {
   return (
     <>
       <GlobalHeader />
-      {!['about', 'contact', 'request-quote', 'destinations', 'destination-detail'].includes(page.name) && (
+      {!['about', 'contact', 'request-quote', 'destinations', 'destination-detail', 'safari-details'].includes(page.name) && (
         <PageHero
           title={page.title}
           subtitle={page.subtitle}

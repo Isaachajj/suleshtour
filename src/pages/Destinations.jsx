@@ -164,6 +164,7 @@ const Destinations = ({ preview = false }) => {
         .dest-word { display: inline-block; opacity: 0; animation: destWordUp 1s cubic-bezier(.2,.8,.2,1) forwards; }
         .dest-letter { display: inline-block; opacity: 0; animation: destLetterIn .9s cubic-bezier(.2,.8,.2,1) forwards; }
         .dest-shimmer { background: linear-gradient(90deg, #F5B91B 0%, #FFE9A8 25%, #F5B91B 50%, #FFE9A8 75%, #F5B91B 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: destShimmer 4s linear infinite; }
+        .dest-letter.dest-shimmer { animation: destLetterIn .9s cubic-bezier(.2,.8,.2,1) forwards, destShimmer 4s linear infinite; }
         .dest-fade { opacity: 0; animation: destFade .9s cubic-bezier(.2,.7,.2,1) forwards; }
         .dest-particle { position: absolute; bottom: -20px; border-radius: 9999px; background: radial-gradient(circle, #FFD16A, rgba(245,185,27,0)); animation: destParticle linear infinite; }
         .dest-wave { animation: destWave 14s linear infinite; }

@@ -4,7 +4,7 @@ import {
   ArrowLeft, ArrowRight, CheckCircle2, Clock, Gem,
   Headset, Heart, MapPin, PawPrint, Phone, ShieldCheck, TreePalm, User, Users
 } from 'lucide-react';
-import { safariPackages } from './Packages';
+import { safariPackages } from '../config/safariPackages';
 
 const SafariDetails = () => {
   const id = Number(window.location.pathname.match(/\/safari\/([^/]+)/)?.[1]);
@@ -12,7 +12,6 @@ const SafariDetails = () => {
   const [formData, setFormData] = useState({
     date: '', guests: '1 Person', fullName: '', email: '', phone: '', pickup: '', specialRequests: ''
   });
-  const [showComingSoon, setShowComingSoon] = useState(false);
 
   if (!safari) {
     return (
@@ -28,11 +27,24 @@ const SafariDetails = () => {
   const total = guestCount ? price * guestCount : null;
   const handleChange = (event) => {
     setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
-    setShowComingSoon(false);
   };
   const handleRequest = (event) => {
     event.preventDefault();
-    if (event.currentTarget.reportValidity()) setShowComingSoon(true);
+    if (!event.currentTarget.reportValidity()) return;
+    const message = [
+      'Hello Sulesh Tours & Safaris! I would like to enquire about this safari.',
+      '',
+      `Safari: ${safari.title}`,
+      `Preferred date: ${formData.date}`,
+      `Guests: ${formData.guests}`,
+      `Name: ${formData.fullName}`,
+      `Email: ${formData.email}`,
+      `Phone / WhatsApp: ${formData.phone}`,
+      `Hotel / pickup: ${formData.pickup || 'Not provided'}`,
+      `Estimated total: ${total ? `$${total.toLocaleString('en-US')}.00` : 'To be confirmed'}`,
+      `Special requests: ${formData.specialRequests || 'None'}`
+    ].join('\n');
+    window.open(`https://wa.me/255655125014?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -45,16 +57,16 @@ const SafariDetails = () => {
         @media (prefers-reduced-motion: reduce) { .safari-detail-up, .safari-detail-right { animation: none; } }
       `}</style>
 
-      {/* Hero follows the Zanzibar Tour Details layout. */}
-      <div className="relative flex h-[300px] w-full items-center justify-center overflow-hidden bg-[#10243A] md:h-[400px]">
-        <img src={safari.image} alt={safari.title} className="absolute inset-0 h-full w-full object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#10243A] via-[#10243A]/45 to-[#10243A]/10" />
-        <div className="relative z-10 mt-8 px-4 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F5B91B]/50 bg-black/30 px-4 py-1.5 text-xs font-bold tracking-widest text-[#F5B91B] backdrop-blur-sm md:text-sm">
-            <PawPrint size={15} /> TANZANIA SAFARI
+      {/* One clear, package-specific hero for the safari details page. */}
+      <div className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#10243A] md:min-h-[520px]">
+        <img src={safari.image} alt={safari.title} className="absolute inset-0 h-full w-full object-cover object-center opacity-75" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/95 via-[#10243A]/40 to-[#10243A]/15" />
+        <div className="relative z-10 mx-auto max-w-5xl px-5 py-16 text-center md:px-8">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F5B91B]/60 bg-black/35 px-4 py-2 text-xs font-bold tracking-widest text-[#FFD16A] backdrop-blur-sm md:text-sm">
+            <PawPrint size={15} /> TANZANIA SAFARI <span className="text-white/70">·</span> {safari.duration}
           </div>
-          <h1 className="mb-4 font-serif text-4xl font-bold text-white md:text-6xl">Safari <span className="text-[#F5B91B]">Details</span></h1>
-          <p className="text-sm text-gray-200 md:text-base">Explore the package and send us your preferred travel details.</p>
+          <h1 className="mx-auto mb-5 max-w-5xl font-serif text-4xl font-bold leading-tight text-white drop-shadow-lg sm:text-5xl md:text-7xl">{safari.title}</h1>
+          <p className="mx-auto max-w-3xl text-sm leading-7 text-white/90 drop-shadow md:text-lg md:leading-8">{safari.description}</p>
         </div>
       </div>
 
@@ -96,7 +108,7 @@ const SafariDetails = () => {
 
                 <div className="mb-6 rounded-xl border border-gray-100 bg-gray-50 p-4">
                   <h3 className="mb-2 text-sm font-bold text-[#10243A]">Before you book</h3>
-                  <p className="text-sm leading-relaxed text-gray-600">The travel date, availability, itinerary and final price will be confirmed by our team. Safari bookings are coming soon; you can still send an enquiry using the form.</p>
+                  <p className="text-sm leading-relaxed text-gray-600">Send us your preferred date and group details through the form. Our team will confirm availability, itinerary and the final price with you.</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 rounded-xl border border-gray-100 bg-gray-50 p-3 text-sm font-semibold text-gray-700">
@@ -110,7 +122,7 @@ const SafariDetails = () => {
             <div className="flex flex-col border-l border-gray-100 bg-[#f8fbf9] p-6 md:p-8 lg:col-span-5">
               <div className="mb-5 rounded-xl bg-[#087443] p-5 text-center">
                 <h3 className="mb-1 text-xl font-bold text-white">Request This Safari</h3>
-                <p className="text-xs text-green-100">Share your travel details with our team</p>
+                <p className="text-xs text-green-100">Send your enquiry to our team on WhatsApp</p>
               </div>
 
               <div className="mb-5 flex items-center justify-between">
@@ -180,13 +192,6 @@ const SafariDetails = () => {
                 </button>
               </form>
 
-              {showComingSoon && (
-                <div role="status" aria-live="polite" className="mb-4 rounded-xl border border-[#F5B91B]/50 bg-[#FFF9E8] p-4">
-                  <h4 className="mb-1 font-bold text-[#1B4D3E]">Safari booking is coming soon</h4>
-                  <p className="mb-3 text-xs leading-5 text-gray-600">Your details have not been sent because online safari booking is not available yet.</p>
-                  <Link to="/contact" className="inline-flex items-center gap-1 text-sm font-bold text-[#087443] hover:underline">Contact us <ArrowRight size={14} /></Link>
-                </div>
-              )}
             </div>
           </div>
         </div>
