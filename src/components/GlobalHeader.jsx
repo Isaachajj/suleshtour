@@ -76,6 +76,12 @@ const GlobalHeader = () => {
           <div className="flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 md:w-auto md:flex-nowrap md:gap-x-3 lg:gap-x-2 xl:gap-x-3">
             <span className="hidden h-4 w-px shrink-0 bg-white/30 lg:block" />
             <div className="flex h-4 shrink-0 items-center gap-2 leading-none">
+              <span aria-label="Facebook (not available)" title="Facebook is not available yet" className="flex h-4 w-4 cursor-not-allowed items-center justify-center opacity-50">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                  <path d="M16.7 12.7h-2.9v7h-3.2v-7H8.7v-3h1.9V7.9c0-2.3 1.1-3.7 4-3.7.7 0 1.7.1 2.1.2v2.8h-1.4c-1 0-1.5.5-1.5 1.5v1h2.9l-.5 3z" fill="#fff" />
+                </svg>
+              </span>
               <a href="https://www.instagram.com/suleshtours96?cnvx=MXhydW1za2JoemRvNw" target="_blank" rel="noreferrer" aria-label="Instagram" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
                 <svg width="16" height="16" viewBox="0 0 24 24">
                   <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#C13584" />
@@ -83,6 +89,13 @@ const GlobalHeader = () => {
                   <circle cx="17.2" cy="6.8" r="1.2" fill="#fff" />
                 </svg>
               </a>
+
+              <span aria-label="YouTube (not available)" title="YouTube is not available yet" className="flex h-4 w-4 cursor-not-allowed items-center justify-center opacity-50">
+                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000" />
+                  <path d="M10 9l5 3-5 3V9z" fill="#fff" />
+                </svg>
+              </span>
 
               <a href="https://www.tiktok.com/@suleshtours457" target="_blank" rel="noreferrer" aria-label="TikTok" className="flex h-4 w-4 items-center justify-center transition-transform duration-200 hover:scale-105">
                 <svg width="16" height="16" viewBox="0 0 24 24">

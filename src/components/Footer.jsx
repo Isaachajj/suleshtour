@@ -6,7 +6,9 @@ import {
 } from 'lucide-react';
 
 const socialLinks = [
+  { label: 'Facebook', shortLabel: 'f', href: null },
   { label: 'Instagram', shortLabel: 'ig', href: 'https://www.instagram.com/suleshtours96?cnvx=MXhydW1za2JoemRvNw' },
+  { label: 'YouTube', shortLabel: '▶', href: null },
   { label: 'TikTok', shortLabel: '♪', href: 'https://www.tiktok.com/@suleshtours457' }
 ];
 
@@ -153,7 +155,7 @@ const Footer = () => {
               <div className="flex items-center gap-3 mb-6">
 
                 {socialLinks.map(({ label, shortLabel, href }) => (
-                  <a
+                  href ? <a
                     key={label}
                     href={href}
                     target="_blank"
@@ -162,7 +164,14 @@ const Footer = () => {
                     className="w-9 h-9 rounded-full bg-white/15 border border-white/15 text-white flex items-center justify-center hover:bg-[#F59E0B] hover:text-[#1B4D3E] hover:-translate-y-1 transition-all duration-300 font-bold text-sm shadow-md"
                   >
                     {shortLabel}
-                  </a>
+                  </a> : <span
+                    key={label}
+                    aria-label={`${label} (not available)`}
+                    title={`${label} is not available yet`}
+                    className="w-9 h-9 rounded-full bg-white/15 border border-white/15 text-white/60 flex items-center justify-center cursor-not-allowed font-bold text-sm shadow-md"
+                  >
+                    {shortLabel}
+                  </span>
                 ))}
 
               </div>

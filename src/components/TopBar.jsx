@@ -74,10 +74,12 @@ const TopBar = () => {
         {/* Social Media Icons (Tumia FontAwesome au SVG kama unayo) */}
         <div style={{ display: 'flex', gap: '12px' }}>
           {[
+            { platform: 'Facebook', href: null },
             { platform: 'Instagram', href: 'https://www.instagram.com/suleshtours96?cnvx=MXhydW1za2JoemRvNw' },
+            { platform: 'YouTube', href: null },
             { platform: 'TikTok', href: 'https://www.tiktok.com/@suleshtours457' }
           ].map(({ platform, href }) => (
-            <a
+            href ? <a
               key={platform}
               href={href}
               target="_blank"
@@ -95,7 +97,15 @@ const TopBar = () => {
               {/* Badilisha hizi na icons halisi za SVG baadaye */}
               {platform === 'Instagram' && 'IG'}
               {platform === 'TikTok' && 'TK'}
-            </a>
+            </a> : <span
+              key={platform}
+              aria-label={`${platform} (not available)`}
+              title={`${platform} is not available yet`}
+              style={{ color: '#ffffff80', fontSize: '12px', cursor: 'not-allowed' }}
+            >
+              {platform === 'Facebook' && 'F'}
+              {platform === 'YouTube' && 'YT'}
+            </span>
           ))}
         </div>
 
