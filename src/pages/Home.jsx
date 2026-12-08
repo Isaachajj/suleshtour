@@ -89,7 +89,7 @@ const HomePage = () => {
       <Packages showHero={false} showDestinations={false} />
 
       {/* ================= DESTINATION SECTION ================= */}
-      <Destination showHero={false} />
+      <Destination preview />
 
       {/* ================= WHY US SECTION ================= */}
       <WhyUs />

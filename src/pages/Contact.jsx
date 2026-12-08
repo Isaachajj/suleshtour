@@ -13,6 +13,8 @@ const contactOptions = [
   { icon: <MapPin size={21} />, label: 'Find us', value: 'Amani, Zanzibar, Tanzania', href: 'https://maps.google.com/?q=Amani+Zanzibar+Tanzania', detail: 'Local travel experts, based on the island.' }
 ];
 
+const cardDirections = ['left', 'bottom', 'right'];
+
 const ContactUs = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: 'General Inquiry', message: '' });
 
@@ -29,7 +31,7 @@ const ContactUs = () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.2 });
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
@@ -47,19 +49,44 @@ const ContactUs = () => {
       <style>{`
         @keyframes contactRise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes contactFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-        @keyframes contactFormIn { 0% { opacity: 0; transform: translateX(130px) scale(.96); } 70% { opacity: 1; transform: translateX(-7px) scale(1.005); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
         @keyframes contactGlow { 0%, 100% { opacity: .35; transform: scale(.96); } 50% { opacity: .7; transform: scale(1.04); } }
-        .contact-reveal { opacity: 0; transform: translateY(30px); }
-        .contact-revealed { animation: contactRise .9s cubic-bezier(.2,.7,.2,1) both; }
+        @keyframes contactCopyIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes contactFromLeft {
+          0% { opacity: 1; transform: translateX(-115vw) rotate(-5deg) scale(.92); }
+          72% { opacity: 1; transform: translateX(14px) rotate(.6deg) scale(1.005); }
+          100% { opacity: 1; transform: translateX(0) rotate(0) scale(1); }
+        }
+        @keyframes contactFromRight {
+          0% { opacity: 1; transform: translateX(115vw) rotate(5deg) scale(.92); }
+          72% { opacity: 1; transform: translateX(-14px) rotate(-.6deg) scale(1.005); }
+          100% { opacity: 1; transform: translateX(0) rotate(0) scale(1); }
+        }
+        @keyframes contactFromBottom {
+          0% { opacity: 1; transform: translateY(110vh) scale(.92); }
+          72% { opacity: 1; transform: translateY(-12px) scale(1.005); }
+          100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .contact-reveal { opacity: 0; }
+        .contact-revealed { opacity: 1; animation: contactRise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+        .contact-revealed[data-from='left'] { animation: contactFromLeft 2s cubic-bezier(.16,.8,.25,1) backwards; }
+        .contact-revealed[data-from='right'] { animation: contactFromRight 2.2s cubic-bezier(.16,.8,.25,1) backwards; }
+        .contact-revealed[data-from='bottom'] { animation: contactFromBottom 1.9s cubic-bezier(.16,.8,.25,1) backwards; }
+        .contact-revealed[data-delay='1'] { animation-delay: .1s; }
+        .contact-revealed[data-delay='2'] { animation-delay: .7s; }
+        .contact-revealed[data-delay='3'] { animation-delay: 1.3s; }
+        .contact-revealed[data-delay='4'] { animation-delay: .25s; }
+
         .contact-card-float { animation: contactFloat 7s ease-in-out infinite; }
-        .contact-form-enter { animation: contactFormIn 1.45s cubic-bezier(.18,.75,.25,1) .2s both; }
         .contact-hero-glow { animation: contactGlow 8s ease-in-out infinite; }
-        .contact-revealed[data-delay='1'] { animation-delay: .12s; }
-        .contact-revealed[data-delay='2'] { animation-delay: .28s; }
-        .contact-revealed[data-delay='3'] { animation-delay: .44s; }
-        @media (max-width: 800px) { .contact-form-enter { animation-name: contactRise; animation-duration: 1.1s; } }
+        .contact-conversation-copy > * { animation: contactCopyIn .7s cubic-bezier(.2,.7,.2,1) both; }
+        .contact-conversation-copy > *:nth-child(2) { animation-delay: .1s; }
+        .contact-conversation-copy > *:nth-child(3) { animation-delay: .2s; }
+        .contact-conversation-card { transition: transform .45s ease, box-shadow .45s ease; }
+        @media (hover: hover) { .contact-conversation-card:hover { transform: translateY(-5px); box-shadow: 0 30px 65px rgba(16,43,37,.28); } }
         @media (prefers-reduced-motion: reduce) {
-          .contact-reveal, .contact-revealed, .contact-card-float, .contact-form-enter, .contact-hero-glow { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+          .contact-reveal, .contact-revealed, .contact-card-float, .contact-hero-glow, .contact-conversation-copy > * { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
         }
       `}</style>
 
@@ -92,7 +119,7 @@ const ContactUs = () => {
 
       <section className="relative z-10 mx-auto -mt-2 grid max-w-7xl gap-4 px-5 pb-14 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
         {contactOptions.map((item, index) => (
-          <a key={item.label} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined} data-contact-reveal data-delay={index + 1} className="contact-reveal group rounded-2xl border border-[#173B31]/5 bg-white p-6 shadow-[0_14px_40px_rgba(23,59,49,.08)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(23,59,49,.15)]">
+          <a key={item.label} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noreferrer' : undefined} data-contact-reveal data-from={cardDirections[index]} data-delay={index + 1} className="contact-reveal group rounded-2xl border border-[#173B31]/5 bg-white p-6 shadow-[0_14px_40px_rgba(23,59,49,.08)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(23,59,49,.15)]">
             <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2EC] text-[#087443] transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-[#F5B91B]">{item.icon}</div>
             <p className="text-xs font-bold uppercase tracking-[.15em] text-gray-400">{item.label}</p>
             <h2 className="mt-1 break-words font-serif text-xl font-bold text-[#173B31]">{item.value}</h2>
@@ -102,19 +129,22 @@ const ContactUs = () => {
       </section>
 
       <section id="send-message" className="mx-auto grid max-w-7xl scroll-mt-10 items-stretch gap-8 px-5 pb-20 md:px-10 lg:grid-cols-12">
-        <div data-contact-reveal className="contact-reveal relative isolate flex min-h-[400px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#173B31] p-8 text-white shadow-xl md:min-h-[620px] md:p-10 lg:col-span-5">
+        <div data-contact-reveal data-from="left" data-delay="4" className="contact-reveal contact-conversation-card relative isolate flex min-h-[400px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#173B31] p-8 text-white shadow-xl md:min-h-[620px] md:p-10 lg:col-span-6">
           <img src="/images/mnemba1.jpeg" alt="Mnemba Atoll waters" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102B25] via-[#102B25]/60 to-[#102B25]/25" />
-          <div>
+          <div className="contact-conversation-copy">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-[#FFD16A] backdrop-blur"><MapPin size={14} /> Amani, Zanzibar, Tanzania</span>
-            <h2 className="mt-8 max-w-sm font-serif text-4xl font-bold leading-tight md:text-5xl">A great journey starts with a conversation.</h2>
+            <h2 className="mt-7 max-w-2xl font-serif text-4xl font-bold leading-tight md:text-5xl">A great journey starts with a conversation.</h2>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-white/85 md:text-base md:leading-8">Planning a Zanzibar escape, a Tanzania safari, or a little of both? Tell us what you enjoy, when you hope to travel, and anything you would like included. Our island-based team will listen, answer your questions, and help shape an experience around your pace and interests.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 md:text-base md:leading-8">You can reach out even if your plans are still taking shape. We’ll talk through the options and guide you through the next steps, so you can feel confident as your trip comes together.</p>
           </div>
-          <div className="mt-12 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
-            <div className="flex items-center gap-3"><Clock size={20} className="text-[#FFD16A]" /><div><p className="text-sm font-bold">We’re ready when you are</p><p className="mt-1 text-xs text-white/70">Send your request any time.</p></div></div>
+          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md sm:flex-row sm:items-center sm:gap-5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F5B91B] text-[#173B31]"><Clock size={21} /></div>
+            <div><p className="text-base font-bold">We’re ready when you are</p><p className="mt-1 text-sm leading-6 text-white/75">Send your request any time. Share as much or as little as you know, and we’ll help you take it from there.</p></div>
           </div>
         </div>
 
-        <div className="contact-form-enter rounded-[28px] border border-[#173B31]/5 bg-white p-6 shadow-[0_24px_70px_rgba(23,59,49,.12)] md:p-10 lg:col-span-7">
+        <div data-contact-reveal data-from="right" data-delay="4" className="contact-reveal rounded-[28px] border border-[#173B31]/5 bg-white p-6 shadow-[0_24px_70px_rgba(23,59,49,.12)] md:p-10 lg:col-span-6">
           <div className="mb-8">
             <span className="text-xs font-extrabold uppercase tracking-[.2em] text-[#A66B00]">We’d love to hear from you</span>
             <h2 className="mt-3 font-serif text-3xl font-bold text-[#173B31] md:text-4xl">Send us a message</h2>

@@ -7,6 +7,8 @@ import {
 
 const WHATSAPP_NUMBER = '255655125014';
 
+const cardDirections = ['left', 'bottom', 'right'];
+
 const AboutUs = () => {
   useEffect(() => {
     const elements = document.querySelectorAll('[data-about-reveal]');
@@ -21,7 +23,7 @@ const AboutUs = () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.18 });
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
@@ -43,11 +45,33 @@ const AboutUs = () => {
       <style>{`
         @keyframes aboutReveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes aboutDrift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .about-reveal { opacity: 0; transform: translateY(32px); }
-        .about-revealed { animation: aboutReveal .85s cubic-bezier(.2,.7,.2,1) both; }
-        .about-delay-1.about-revealed { animation-delay: .12s; }
-        .about-delay-2.about-revealed { animation-delay: .24s; }
-        .about-delay-3.about-revealed { animation-delay: .36s; }
+
+        @keyframes aboutFromLeft {
+          0% { opacity: 1; transform: translateX(-115vw) rotate(-5deg) scale(.92); }
+          72% { opacity: 1; transform: translateX(14px) rotate(.6deg) scale(1.005); }
+          100% { opacity: 1; transform: translateX(0) rotate(0) scale(1); }
+        }
+        @keyframes aboutFromRight {
+          0% { opacity: 1; transform: translateX(115vw) rotate(5deg) scale(.92); }
+          72% { opacity: 1; transform: translateX(-14px) rotate(-.6deg) scale(1.005); }
+          100% { opacity: 1; transform: translateX(0) rotate(0) scale(1); }
+        }
+        @keyframes aboutFromBottom {
+          0% { opacity: 1; transform: translateY(110vh) scale(.92); }
+          72% { opacity: 1; transform: translateY(-12px) scale(1.005); }
+          100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .about-reveal { opacity: 0; }
+        .about-revealed { opacity: 1; transform: none; animation: aboutReveal .85s cubic-bezier(.2,.7,.2,1) backwards; }
+        .about-revealed[data-from='left'] { animation: aboutFromLeft 2s cubic-bezier(.16,.8,.25,1) backwards; }
+        .about-revealed[data-from='right'] { animation: aboutFromRight 2.2s cubic-bezier(.16,.8,.25,1) backwards; }
+        .about-revealed[data-from='bottom'] { animation: aboutFromBottom 1.9s cubic-bezier(.16,.8,.25,1) backwards; }
+        .about-delay-1.about-revealed { animation-delay: .1s; }
+        .about-delay-2.about-revealed { animation-delay: .7s; }
+        .about-delay-3.about-revealed { animation-delay: 1.3s; }
+        .about-delay-4.about-revealed { animation-delay: .25s; }
+
         .about-float { animation: aboutDrift 7s ease-in-out infinite; }
         .about-hero-badge { box-shadow: 0 18px 50px rgba(0,0,0,.18); }
         .about-grid-glow { background-image: radial-gradient(circle at 1px 1px, rgba(23,59,49,.10) 1px, transparent 0); background-size: 24px 24px; }
@@ -72,7 +96,7 @@ const AboutUs = () => {
       </section>
 
       <section className="about-grid-glow mx-auto grid max-w-7xl gap-12 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-12 lg:items-center">
-        <div className="relative min-h-[430px] md:min-h-[520px] lg:col-span-6" data-about-reveal>
+        <div className="about-reveal about-delay-4 relative min-h-[430px] md:min-h-[520px] lg:col-span-6" data-about-reveal data-from="left">
           <div className="about-image-card absolute left-0 top-0 h-[76%] w-[78%] overflow-hidden rounded-[28px] shadow-[0_24px_60px_rgba(23,59,49,.2)]">
             <img src="/images/mnemba1.jpeg" alt="Mnemba Atoll in Zanzibar" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
           </div>
@@ -84,7 +108,7 @@ const AboutUs = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6" data-about-reveal>
+        <div className="about-reveal about-delay-4 lg:col-span-6" data-about-reveal data-from="right">
           <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.22em] text-[#A66B00]"><Compass size={15} /> Our story</span>
           <h2 className="mt-4 font-serif text-4xl font-bold leading-tight text-[#173B31] md:text-5xl">Travel feels different when it’s shared by locals.</h2>
           <p className="mt-6 text-base leading-8 text-gray-600"><strong className="text-[#173B31]">Sulesh Tours &amp; Safaris</strong> was created from a love for Zanzibar and a desire to share its beauty with visitors from around the world.</p>
@@ -104,7 +128,7 @@ const AboutUs = () => {
             { icon: <Compass size={20} />, title: 'Made for you', text: 'Experiences shaped around your interests and plans' },
             { icon: <Heart size={20} />, title: 'Here to help', text: 'Friendly support from your first question to trip day' }
           ].map((item, index) => (
-            <div key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} flex items-center gap-4 rounded-2xl bg-[#F7F8F4] px-5 py-5 md:px-6`}>
+            <div key={item.title} data-about-reveal data-from={cardDirections[index]} className={`about-reveal about-delay-${index + 1} flex items-center gap-4 rounded-2xl bg-[#F7F8F4] px-5 py-5 md:px-6`}>
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#173B31] text-[#F5B91B]">{item.icon}</span>
               <div><h3 className="text-base font-bold text-[#173B31]">{item.title}</h3>
               <p className="mt-1 text-sm leading-6 text-gray-600">{item.text}</p></div>
@@ -121,7 +145,7 @@ const AboutUs = () => {
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {values.map((item, index) => (
-            <article key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} group rounded-[24px] border border-[#173B31]/[.07] bg-white p-7 shadow-[0_12px_35px_rgba(23,59,49,.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(23,59,49,.13)] md:p-8`}>
+            <article key={item.title} data-about-reveal data-from={cardDirections[index]} className={`about-reveal about-delay-${index + 1} group rounded-[24px] border border-[#173B31]/[.07] bg-white p-7 shadow-[0_12px_35px_rgba(23,59,49,.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(23,59,49,.13)] md:p-8`}>
               <div className="mb-8 flex items-center justify-between"><span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF2EC] text-[#087443] transition duration-500 group-hover:rotate-[-7deg] group-hover:bg-[#F5B91B]">{item.icon}</span><span className="font-serif text-3xl font-bold text-[#E5EAE5]">{item.number}</span></div>
               <h3 className="font-serif text-2xl font-bold text-[#173B31]">{item.title}</h3>
               <p className="mt-3 text-sm leading-7 text-gray-600">{item.description}</p>
@@ -138,7 +162,7 @@ const AboutUs = () => {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {experiences.map((item, index) => (
-              <div key={item.title} data-about-reveal className={`about-reveal about-delay-${index + 1} flex gap-4 rounded-2xl border border-white bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg`}>
+              <div key={item.title} data-about-reveal data-from={cardDirections[index]} className={`about-reveal about-delay-${index + 1} flex gap-4 rounded-2xl border border-white bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg`}>
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#173B31] text-[#F5B91B]">{item.icon}</span>
                 <div><h3 className="font-bold text-[#173B31]">{item.title}</h3><p className="mt-2 text-sm leading-6 text-gray-600">{item.text}</p></div>
               </div>
